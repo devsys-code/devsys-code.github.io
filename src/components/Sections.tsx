@@ -83,8 +83,21 @@ export const Projects = () => {
               {p.stack.map((s) => <li key={s}><Badge>{s}</Badge></li>)}
             </ul>
             <div className="mt-auto pt-7">
-              {p.repo ? (
-                <a href={p.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline dark:text-brand-400"><GithubIcon className="size-4" />GitHub<ExternalLink className="size-3.5" aria-hidden="true" /></a>
+              {p.repo || p.demo ? (
+                <div className="flex items-center gap-3">
+                  {p.repo && (
+                    <a href={p.repo} target="_blank" rel="noreferrer" aria-label={`${t.projects.source} · ${p.name}`} title={t.projects.source}
+                      className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
+                      <GithubIcon className="size-5" />
+                    </a>
+                  )}
+                  {p.demo && (
+                    <a href={p.demo} target="_blank" rel="noreferrer" aria-label={`${t.projects.demo} · ${p.name}`} title={t.projects.demo}
+                      className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
+                      <ExternalLink className="size-5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               ) : (
                 <p className="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
                   {p.visibility === 'private' ? <Lock className="size-4" aria-hidden="true" /> : <GithubIcon className="size-4" />}
