@@ -21,6 +21,7 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     document.documentElement.lang = lang
+    document.title = dict[lang].ui.docTitle
     try { localStorage.setItem('lang', lang) } catch { /* noop */ }
   }, [lang])
 

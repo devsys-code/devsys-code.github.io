@@ -1,6 +1,7 @@
 import type { L } from '../i18n/I18nProvider'
 
 export const profile = {
+  brand: 'DevSys Code',
   name: 'Derlys Daniel Alvarado Mendoza',
   shortName: 'Derlys Alvarado',
   photo: '/assets/foto.jpg',

@@ -2,6 +2,7 @@ import { Download, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 import { customSkills, education, experience, profile, projects, repoSkills, skillGroups } from '../data/profile'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
+import { Logo } from './Logo'
 import { printCv } from './ui'
 
 const H = ({ children }: { children: string }) => (
@@ -40,7 +41,8 @@ export const Cv = () => {
         <header className="cv-block flex flex-col gap-6 border-b-2 border-brand-700 pb-6 sm:flex-row sm:items-center print:flex-row print:items-center">
           <img src={profile.avatar} alt="" width={120} height={120} className="size-28 rounded-xl object-cover ring-1 ring-zinc-200" />
           <div>
-            <h1 className="font-serif text-3xl leading-tight font-semibold tracking-tight text-zinc-900 uppercase sm:text-[2rem]">{profile.name}</h1>
+            <Logo size="sm" wordmarkClassName="font-semibold tracking-wide text-brand-800" />
+            <h1 className="mt-2 font-serif text-3xl leading-tight font-semibold tracking-tight text-zinc-900 uppercase sm:text-[2rem]">{profile.name}</h1>
             <p className="mt-1 text-lg font-medium text-brand-800">{t.hero.role}</p>
             <p className="text-sm text-zinc-600">{tr(education.degree)} · {education.school}</p>
           </div>

@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Languages, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
+import { Menu, Monitor, Moon, Sun, X } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 import { useTheme } from '../theme/ThemeProvider'
+import { LanguageSelect } from './LanguageSelect'
+import { Logo } from './Logo'
 
 const links = ['about', 'skills', 'projects', 'ai', 'experience', 'education', 'cv', 'contact'] as const
 
 export const Header = () => {
-  const { t, lang, toggleLang } = useI18n()
+  const { t } = useI18n()
   const { theme, cycleTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -25,9 +27,8 @@ export const Header = () => {
     <header className={`no-print fixed inset-x-0 top-0 z-50 transition ${scrolled || open ? 'border-b border-zinc-200/70 bg-stone-50/85 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/85' : ''}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-brand-600 focus:px-3 focus:py-2 focus:text-white">{t.ui.skipToContent}</a>
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8" aria-label="Principal">
-        <a href="#top" className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-white">
-          <span className="grid size-8 place-items-center rounded-lg bg-brand-700 text-sm font-bold text-white">DA</span>
-          <span className="hidden sm:inline">Derlys Alvarado</span>
+        <a href="#top" className="flex items-center" aria-label="DevSys Code">
+          <Logo wordmarkClassName="hidden text-zinc-900 sm:inline dark:text-white" />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -39,11 +40,7 @@ export const Header = () => {
         </ul>
 
         <div className="flex items-center gap-1">
-          <button type="button" onClick={toggleLang} aria-label={t.ui.language} title={t.ui.language}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800">
-            <Languages className="size-4" aria-hidden="true" />
-            <span className="font-mono uppercase">{lang === 'es' ? 'en' : 'es'}</span>
-          </button>
+          <LanguageSelect />
           <button type="button" onClick={cycleTheme} aria-label={themeLabel} title={themeLabel}
             className="grid size-9 place-items-center rounded-lg text-zinc-700 transition hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800">
             <ThemeIcon className="size-4" aria-hidden="true" />

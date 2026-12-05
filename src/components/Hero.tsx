@@ -2,6 +2,7 @@ import { ArrowRight, Download, MapPin, Mail } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 import { profile } from '../data/profile'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
+import { Logo } from './Logo'
 import { printCv } from './ui'
 
 export const Hero = () => {
@@ -19,7 +20,8 @@ export const Hero = () => {
             <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-500 opacity-60" /><span className="relative inline-flex size-2 rounded-full bg-brand-500" /></span>
             {t.hero.available}
           </span>
-          <p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">{t.hero.hello}</p>
+          <Logo size="sm" className="mt-6" wordmarkClassName="font-semibold tracking-tight text-brand-800 dark:text-brand-300" />
+          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">{t.hero.hello}</p>
           <h1 className="mt-1 font-serif text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white">
             Derlys Daniel <span className="text-brand-700 dark:text-brand-400">Alvarado Mendoza</span>
           </h1>

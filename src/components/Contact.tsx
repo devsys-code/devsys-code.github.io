@@ -2,6 +2,7 @@ import { Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 import { profile } from '../data/profile'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
+import { Logo } from './Logo'
 import { Section } from './ui'
 
 export const Contact = () => {
@@ -57,7 +58,10 @@ export const Footer = () => {
   const { t } = useI18n()
   return (
     <footer className="no-print border-t border-zinc-200 py-8 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-      <p>© {YEAR} {profile.name}. {t.footer.rights}</p>
+      <a href="#top" className="inline-flex justify-center" aria-label="DevSys Code">
+        <Logo size="sm" wordmarkClassName="font-semibold text-zinc-800 dark:text-zinc-200" />
+      </a>
+      <p className="mt-3">© {YEAR} {profile.brand} · {profile.name}. {t.footer.rights}</p>
       <p className="mt-1">{t.footer.built}</p>
     </footer>
   )

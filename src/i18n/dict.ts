@@ -1,7 +1,8 @@
 const es = {
   nav: { about: 'Sobre mí', skills: 'Habilidades', projects: 'Proyectos', ai: 'IA', experience: 'Experiencia', education: 'Formación', cv: 'CV', contact: 'Contacto' },
   ui: {
-    theme: 'Cambiar tema', light: 'Claro', dark: 'Oscuro', system: 'Sistema', language: 'Cambiar idioma',
+    theme: 'Cambiar tema', light: 'Claro', dark: 'Oscuro', system: 'Sistema', language: 'Seleccionar idioma',
+    docTitle: 'DevSys Code · Derlys Alvarado — Full Stack + IA',
     menu: 'Abrir menú', close: 'Cerrar menú', skipToContent: 'Saltar al contenido',
   },
   hero: {
@@ -43,7 +44,8 @@ export type Dict = typeof es
 const en: Dict = {
   nav: { about: 'About', skills: 'Skills', projects: 'Projects', ai: 'AI', experience: 'Experience', education: 'Education', cv: 'Resume', contact: 'Contact' },
   ui: {
-    theme: 'Toggle theme', light: 'Light', dark: 'Dark', system: 'System', language: 'Change language',
+    theme: 'Toggle theme', light: 'Light', dark: 'Dark', system: 'System', language: 'Select language',
+    docTitle: 'DevSys Code · Derlys Alvarado — Full Stack + AI',
     menu: 'Open menu', close: 'Close menu', skipToContent: 'Skip to content',
   },
   hero: {
