@@ -27,8 +27,6 @@ const es = {
   ai: {
     kicker: 'IA y automatización', title: 'Cómo trabajo con agentes de IA',
     intro: 'Combino tres piezas: skills de repositorios de la comunidad, skills propias diseñadas para mi arquitectura e ingeniería de prompts. Así los agentes generan código consistente, alineado con mi forma de trabajar y listo para revisión.',
-    note: 'No listo aquí cada skill: uso las de la comunidad cuando aportan y creo las mías cuando el proyecto lo pide. nestjs-crud y react-crud, por ejemplo, están en desarrollo y se publicarán cuando estén listas.',
-    inDev: 'En desarrollo',
     areas: {
       backend: { title: 'Backend', text: 'CRUD y arquitectura en Django, NestJS y FastAPI: APIs, autenticación, multi-tenant y contratos claros para el frontend.' },
       frontend: { title: 'Frontend', text: 'Interfaces en React y Angular, con sistemas de diseño en Tailwind CSS, componentes reutilizables y una experiencia cuidada en móvil y escritorio.' },
@@ -38,7 +36,7 @@ const es = {
   },
   experience: { kicker: 'Experiencia', title: 'Ocupaciones', present: 'Actualidad' },
   education: { kicker: 'Formación', title: 'Educación', degree: 'Analista de Sistemas', note: 'Título universitario' },
-  cv: { kicker: 'Currículo', title: 'Currículo vitae', download: 'Descargar CV (PDF)', hint: 'Se abrirá el diálogo de impresión: elige «Guardar como PDF».', profile: 'Perfil', contact: 'Contacto', skills: 'Habilidades', experience: 'Experiencia', education: 'Formación', projects: 'Proyectos', ai: 'IA y automatización', languages: 'Idiomas', langEs: 'Español (nativo)', aiSummary: 'Trabajo con agentes de IA combinando skills de repositorios, skills propias e ingeniería de prompts, y automatizo procesos con n8n. En backend, frontend, calidad/DevOps y automatización; nestjs-crud y react-crud están en desarrollo.' },
+  cv: { kicker: 'Currículo', title: 'Currículo vitae', download: 'Descargar CV (PDF)', hint: 'Se abrirá el diálogo de impresión: elige «Guardar como PDF».', profile: 'Perfil', contact: 'Contacto', skills: 'Habilidades', experience: 'Experiencia', education: 'Formación', projects: 'Proyectos', ai: 'IA y automatización', languages: 'Idiomas', langEs: 'Español (nativo)', aiSummary: 'Trabajo con agentes de IA combinando skills de repositorios de la comunidad, skills propias e ingeniería de prompts, y automatizo procesos con n8n.' },
   contact: { kicker: 'Contacto', title: '¿Trabajamos juntos?', text: 'Escríbeme por correo o WhatsApp y conversemos sobre tu proyecto.', email: 'Correo', phone: 'Teléfono', whatsapp: 'WhatsApp', location: 'Ubicación', web: 'Sitio web', send: 'Enviar correo', chat: 'Escribir por WhatsApp' },
   footer: { rights: 'Todos los derechos reservados.', built: 'Hecho con React, TypeScript y Tailwind CSS.' },
 }
@@ -74,8 +72,6 @@ const en: Dict = {
   ai: {
     kicker: 'AI & automation', title: 'How I work with AI agents',
     intro: 'I combine three pieces: community skills from repositories, my own skills designed for my architecture, and prompt engineering. That way agents produce consistent code that matches how I work and is ready for review.',
-    note: 'I do not list every skill here: I use community skills when they help and write my own when the project needs them. nestjs-crud and react-crud, for example, are in development and will be published when they are ready.',
-    inDev: 'In development',
     areas: {
       backend: { title: 'Backend', text: 'CRUD and architecture with Django, NestJS and FastAPI: APIs, authentication, multi-tenant setups and clear contracts for the frontend.' },
       frontend: { title: 'Frontend', text: 'Interfaces in React and Angular, with Tailwind CSS design systems, reusable components and a careful experience on mobile and desktop.' },
@@ -85,7 +81,7 @@ const en: Dict = {
   },
   experience: { kicker: 'Experience', title: 'Occupations', present: 'Present' },
   education: { kicker: 'Education', title: 'Education', degree: 'Systems Analyst', note: 'University degree' },
-  cv: { kicker: 'Resume', title: 'Curriculum vitae', download: 'Download resume (PDF)', hint: 'The print dialog will open: choose “Save as PDF”.', profile: 'Profile', contact: 'Contact', skills: 'Skills', experience: 'Experience', education: 'Education', projects: 'Projects', ai: 'AI & automation', languages: 'Languages', langEs: 'Spanish (native)', aiSummary: 'I work with AI agents by combining repository skills, my own custom skills and prompt engineering, and I automate processes with n8n. Across backend, frontend, quality/DevOps and automation; nestjs-crud and react-crud are in development.' },
+  cv: { kicker: 'Resume', title: 'Curriculum vitae', download: 'Download resume (PDF)', hint: 'The print dialog will open: choose “Save as PDF”.', profile: 'Profile', contact: 'Contact', skills: 'Skills', experience: 'Experience', education: 'Education', projects: 'Projects', ai: 'AI & automation', languages: 'Languages', langEs: 'Spanish (native)', aiSummary: 'I work with AI agents by combining community skills from repositories, my own custom skills and prompt engineering, and I automate processes with n8n.' },
   contact: { kicker: 'Contact', title: "Let's work together", text: "Send me an email or a WhatsApp message and let's talk about your project.", email: 'Email', phone: 'Phone', whatsapp: 'WhatsApp', location: 'Location', web: 'Website', send: 'Send email', chat: 'Chat on WhatsApp' },
   footer: { rights: 'All rights reserved.', built: 'Built with React, TypeScript and Tailwind CSS.' },
 }

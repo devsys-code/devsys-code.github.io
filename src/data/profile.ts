@@ -127,8 +127,8 @@ export const experience: { title: L; description: L; tags: string[] }[] = [
   {
     title: { es: 'Proyectos basados en IA', en: 'AI-based projects' },
     description: {
-      es: 'Desarrollo asistido por agentes de IA usando skills de repositorios, skills personalizadas (nestjs-crud, react-crud) e ingeniería de prompts.',
-      en: 'AI agent–assisted development using repository skills, custom skills (nestjs-crud, react-crud) and prompt engineering.',
+      es: 'Desarrollo asistido por agentes de IA usando skills de repositorios, skills propias e ingeniería de prompts.',
+      en: 'AI agent–assisted development using repository skills, custom skills and prompt engineering.',
     },
     tags: ['Agent skills', 'Prompts'],
   },
