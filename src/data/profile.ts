@@ -66,6 +66,7 @@ export type Project = {
   stack: string[]
   features: L[]
   repo?: string
+  demo?: string
 }
 
 export const projects: Project[] = [
@@ -111,6 +112,8 @@ export const projects: Project[] = [
       { es: 'Soft delete, restore, paginación y filtros estándar', en: 'Soft delete, restore, pagination and standard filters' },
       { es: 'Contratos de API en Markdown para el frontend', en: 'Markdown API contracts for the frontend' },
     ],
+    repo: 'https://github.com/devsys-code/saas-starter',
+    demo: 'https://saas-starter-web-zykt.onrender.com',
   },
 ]
 
