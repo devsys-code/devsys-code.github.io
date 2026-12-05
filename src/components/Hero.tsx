@@ -23,7 +23,7 @@ export const Hero = () => {
           <Logo size="sm" className="mt-6" wordmarkClassName="font-semibold tracking-tight text-brand-800 dark:text-brand-300" />
           <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">{t.hero.hello}</p>
           <h1 className="mt-1 font-serif text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white">
-            Derlys Daniel <span className="text-brand-700 dark:text-brand-400">Alvarado Mendoza</span>
+            Daniel <span className="text-brand-700 dark:text-brand-400">Alvarado</span>
           </h1>
           <p className="mt-4 text-xl font-medium text-zinc-800 sm:text-2xl dark:text-zinc-200">{t.hero.role}</p>
           <p className="mt-5 max-w-xl leading-relaxed text-zinc-600 dark:text-zinc-400">{t.hero.summary}</p>
@@ -58,7 +58,7 @@ export const Hero = () => {
         <div className="animate-fade-up justify-self-center [animation-delay:150ms]">
           <div className="relative animate-float">
             <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand-400 to-brand-800 opacity-80 blur-sm dark:opacity-60" />
-            <img src={profile.avatar} alt={profile.name} width={480} height={480} fetchPriority="high"
+            <img src={profile.avatar} alt={profile.shortName} width={480} height={480} fetchPriority="high"
               className="relative size-64 rounded-[1.75rem] object-cover shadow-2xl ring-4 ring-white sm:size-80 dark:ring-zinc-900" />
           </div>
         </div>

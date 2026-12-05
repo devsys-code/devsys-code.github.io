@@ -1,6 +1,6 @@
-# DevSys Code · Portafolio de Derlys Daniel Alvarado Mendoza
+# DevSys Code · Portafolio de Daniel Alvarado
 
-Sitio profesional de **DevSys Code**, el portafolio y currículo de **Derlys Daniel Alvarado Mendoza**, Analista de Sistemas (UCLA) y Desarrollador Web Full Stack + IA.
+Sitio profesional de **DevSys Code**, el portafolio y currículo de **Daniel Alvarado** (Derlys Daniel Alvarado Mendoza), Analista de Sistemas (UCLA) y Desarrollador Web Full Stack + IA.
 
 Sitio: https://devsys-code.github.io/
 

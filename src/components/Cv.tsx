@@ -1,6 +1,7 @@
 import { Download, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
-import { customSkills, education, experience, profile, projects, repoSkills, skillGroups } from '../data/profile'
+import { education, experience, profile, projects, skillGroups } from '../data/profile'
+import { skillCounts } from '../data/agentSkills'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
 import { Logo } from './Logo'
 import { printCv } from './ui'
@@ -115,10 +116,9 @@ export const Cv = () => {
 
             <div className="cv-block">
               <H>{t.cv.ai}</H>
-              <p className="text-sm leading-relaxed text-zinc-700">
-                <span className="font-semibold">{t.ai.custom}:</span> {customSkills.map((s) => `${s.name} (${t.ai.inDev.toLowerCase()})`).join(', ')}.{' '}
-                <span className="font-semibold">{t.ai.repo}:</span> {repoSkills.map((s) => s.name).join(', ')}.{' '}
-                <span className="font-semibold">{t.ai.prompts}</span> · n8n.
+              <p className="text-sm leading-relaxed text-zinc-700">{t.cv.aiSummary}</p>
+              <p className="mt-2 text-sm text-zinc-700">
+                {skillCounts.total} {t.ai.skillsWord}: {skillCounts.custom} {t.ai.custom.toLowerCase()} · {skillCounts.repo} {t.ai.repoShort} · {skillCounts.unknown} {t.ai.unknownShort}. n8n.
               </p>
             </div>
 

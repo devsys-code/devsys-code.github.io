@@ -61,7 +61,7 @@ export const Footer = () => {
       <a href="#top" className="inline-flex justify-center" aria-label="DevSys Code">
         <Logo size="sm" wordmarkClassName="font-semibold text-zinc-800 dark:text-zinc-200" />
       </a>
-      <p className="mt-3">© {YEAR} {profile.brand} · {profile.name}. {t.footer.rights}</p>
+      <p className="mt-3">© {YEAR} {profile.brand} · {profile.shortName}. {t.footer.rights}</p>
       <p className="mt-1">{t.footer.built}</p>
     </footer>
   )

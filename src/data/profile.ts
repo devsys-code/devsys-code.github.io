@@ -3,7 +3,7 @@ import type { L } from '../i18n/I18nProvider'
 export const profile = {
   brand: 'DevSys Code',
   name: 'Derlys Daniel Alvarado Mendoza',
-  shortName: 'Derlys Alvarado',
+  shortName: 'Daniel Alvarado',
   photo: '/assets/foto.jpg',
   avatar: '/assets/foto-avatar.jpg',
   email: 'ddam.java@gmail.com',
@@ -114,39 +114,6 @@ export const projects: Project[] = [
   },
 ]
 
-export type RepoSkill = { name: string; source: string; area: 'react' | 'tailwind' | 'nestjs' | 'django' | 'prompt' }
-
-// Fuente: skills-lock.json del portafolio y de los proyectos (PROJ_FAST, TEST001)
-export const repoSkills: RepoSkill[] = [
-  { name: 'vercel-react-best-practices', source: 'vercel-labs/agent-skills', area: 'react' },
-  { name: 'react-doctor', source: 'millionco/react-doctor', area: 'react' },
-  { name: 'tailwind-design-system', source: 'wshobson/agents', area: 'tailwind' },
-  { name: 'tailwindcss-advanced-layouts', source: 'josiahsiegel/claude-plugin-marketplace', area: 'tailwind' },
-  { name: 'tailwindcss-animations', source: 'josiahsiegel/claude-plugin-marketplace', area: 'tailwind' },
-  { name: 'tailwindcss-mobile-first', source: 'josiahsiegel/claude-plugin-marketplace', area: 'tailwind' },
-  { name: 'nestjs-best-practices', source: 'kadajett/agent-nestjs-skills', area: 'nestjs' },
-  { name: 'django-clean-drf', source: 'agusabas/django-skills', area: 'django' },
-  { name: 'django-celery-expert', source: 'agusabas/django-skills', area: 'django' },
-  { name: 'refactordjango', source: 'agusabas/django-skills', area: 'django' },
-  { name: 'prompt-engineering-patterns', source: 'wshobson/agents', area: 'prompt' },
-]
-
-export const customSkills: { name: string; description: L }[] = [
-  {
-    name: 'nestjs-crud',
-    description: {
-      es: 'Genera un CRUD modular NestJS 12 + Fastify + Prisma 7 (relaciones 1:1, 1:N y N:N, borrado lógico, aislamiento multi-tenant y políticas por rol) y su contrato de API en Markdown.',
-      en: 'Generates a modular NestJS 12 + Fastify + Prisma 7 CRUD (1:1, 1:N and N:N relations, soft delete, multi-tenant isolation and role policies) plus its Markdown API contract.',
-    },
-  },
-  {
-    name: 'react-crud',
-    description: {
-      es: 'Genera módulos CRUD en React 19 + TypeScript + Tailwind CSS v4: servicio, store, modales, botones por rol, exportación y registro en rutas y navegación.',
-      en: 'Generates React 19 + TypeScript + Tailwind CSS v4 CRUD modules: service, store, modals, role-aware buttons, export and route/navigation registration.',
-    },
-  },
-]
 
 export const experience: { title: L; description: L; tags: string[] }[] = [
   {

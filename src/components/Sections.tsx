@@ -1,6 +1,6 @@
-import { BookOpen, Bot, Briefcase, CheckCircle2, Code2, Database, ExternalLink, GitBranch, GraduationCap, Lock, Server, Sparkles, Workflow } from 'lucide-react'
+import { Bot, Briefcase, CheckCircle2, Code2, Database, ExternalLink, GitBranch, GraduationCap, Lock, Server } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
-import { customSkills, education, experience, projects, repoSkills, skillGroups } from '../data/profile'
+import { education, experience, projects, skillGroups } from '../data/profile'
 import { Badge, Card, Section } from './ui'
 import { GithubIcon } from './BrandIcons'
 
@@ -94,64 +94,6 @@ export const Projects = () => {
             </div>
           </article>
         ))}
-      </div>
-    </Section>
-  )
-}
-
-export const AiSkills = () => {
-  const { t, tr } = useI18n()
-  return (
-    <Section id="ai" kicker={t.ai.kicker} title={t.ai.title}>
-      <p className="max-w-3xl text-lg text-zinc-600 dark:text-zinc-400">{t.ai.intro}</p>
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-1">
-          <h3 className="flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-white"><Sparkles className="size-5 text-brand-600 dark:text-brand-400" aria-hidden="true" />{t.ai.custom}</h3>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{t.ai.customDesc}</p>
-          <ul className="mt-5 space-y-4">
-            {customSkills.map((s) => (
-              <li key={s.name} className="rounded-xl border border-dashed border-zinc-300 p-4 dark:border-zinc-700">
-                <div className="flex items-center justify-between gap-2">
-                  <code className="font-mono text-sm font-semibold text-zinc-900 dark:text-white">{s.name}</code>
-                  <Badge tone="amber">{t.ai.inDev}</Badge>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{tr(s.description)}</p>
-              </li>
-            ))}
-          </ul>
-        </Card>
-
-        <Card className="lg:col-span-2">
-          <h3 className="flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-white"><BookOpen className="size-5 text-brand-600 dark:text-brand-400" aria-hidden="true" />{t.ai.repo}</h3>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{t.ai.repoDesc}</p>
-          <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-            {repoSkills.map((s) => (
-              <li key={s.name}>
-                <a href={`https://github.com/${s.source}`} target="_blank" rel="noreferrer"
-                  className="group flex items-start justify-between gap-3 rounded-xl border border-zinc-200 px-4 py-3 transition hover:border-brand-400 dark:border-zinc-800">
-                  <span className="min-w-0">
-                    <code className="block truncate font-mono text-sm font-semibold text-zinc-900 dark:text-white">{s.name}</code>
-                    <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">{t.ai.source}: {s.source}</span>
-                  </span>
-                  <ExternalLink className="mt-0.5 size-4 shrink-0 text-zinc-400 group-hover:text-brand-600" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Card>
-
-        <Card className="lg:col-span-3">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div>
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-white"><Bot className="size-5 text-brand-600 dark:text-brand-400" aria-hidden="true" />{t.ai.prompts}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{t.ai.promptsDesc}</p>
-            </div>
-            <div>
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-white"><Workflow className="size-5 text-brand-600 dark:text-brand-400" aria-hidden="true" />n8n</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{tr(experience[2].description)}</p>
-            </div>
-          </div>
-        </Card>
       </div>
     </Section>
   )
