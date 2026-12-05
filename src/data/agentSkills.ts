@@ -12,13 +12,8 @@ export type CustomSkill = {
 export type RepoSkill = {
   name: string
   category: SkillCategory
-  source: string
-  description: L
-}
-
-export type UnknownSkill = {
-  name: string
-  category: SkillCategory
+  source?: string
+  sourceLabel?: L
   description: L
 }
 
@@ -65,6 +60,12 @@ export const repoSkills: RepoSkill[] = [
   { name: 'nestjs-doctor', source: 'RoloBits/nestjs-doctor', category: 'backend', description: { es: 'Diagnóstico de proyectos NestJS: calidad, convenciones y problemas frecuentes.', en: 'Diagnoses NestJS projects for quality, conventions and common issues.' } },
   { name: 'nestjs-boot-trace', source: 'RoloBits/nestjs-doctor', category: 'backend', description: { es: 'Traza el arranque de una app NestJS para localizar fallos de bootstrap.', en: 'Traces NestJS app bootstrap to pinpoint startup failures.' } },
   { name: 'nestjs-doctor-create-rule', source: 'RoloBits/nestjs-doctor', category: 'backend', description: { es: 'Crea reglas nuevas para el diagnóstico de NestJS Doctor.', en: 'Creates new rules for NestJS Doctor diagnostics.' } },
+  { name: 'nestjs', source: 'nestjs/agent-skills', sourceLabel: { es: 'NestJS (generadas al crear la app con Nest CLI)', en: 'NestJS (generated when creating the app with Nest CLI)' }, category: 'backend', description: { es: 'Fundamentos de NestJS: CLI, módulos y errores habituales. Paquete oficial @nestjs/skills, instalado al crear el proyecto con Nest CLI.', en: 'NestJS basics: CLI, modules and common pitfalls. Official @nestjs/skills package, installed when the project is created with the Nest CLI.' } },
+  { name: 'nestjs-auth', source: 'nestjs/agent-skills', sourceLabel: { es: 'NestJS (generadas al crear la app con Nest CLI)', en: 'NestJS (generated when creating the app with Nest CLI)' }, category: 'backend', description: { es: 'Autenticación y autorización en NestJS (sesiones, tokens y políticas). Oficial @nestjs/skills, instalada con Nest CLI.', en: 'NestJS authentication and authorization (sessions, tokens and policies). Official @nestjs/skills, installed with the Nest CLI.' } },
+  { name: 'nestjs-data', source: 'nestjs/agent-skills', sourceLabel: { es: 'NestJS (generadas al crear la app con Nest CLI)', en: 'NestJS (generated when creating the app with Nest CLI)' }, category: 'backend', description: { es: 'Persistencia en NestJS (ORM, migraciones y transacciones). Oficial @nestjs/skills, instalada con Nest CLI.', en: 'NestJS persistence (ORM, migrations and transactions). Official @nestjs/skills, installed with the Nest CLI.' } },
+  { name: 'nestjs-feature', source: 'nestjs/agent-skills', sourceLabel: { es: 'NestJS (generadas al crear la app con Nest CLI)', en: 'NestJS (generated when creating the app with Nest CLI)' }, category: 'backend', description: { es: 'Módulos, controladores, validación y endpoints HTTP en NestJS. Oficial @nestjs/skills, instalada con Nest CLI.', en: 'NestJS modules, controllers, validation and HTTP endpoints. Official @nestjs/skills, installed with the Nest CLI.' } },
+  { name: 'nestjs-production', source: 'nestjs/agent-skills', sourceLabel: { es: 'NestJS (generadas al crear la app con Nest CLI)', en: 'NestJS (generated when creating the app with Nest CLI)' }, category: 'backend', description: { es: 'Preparación de una app NestJS para producción: logs, salud, límites y OpenAPI. Oficial @nestjs/skills, instalada con Nest CLI.', en: 'Production setup for a NestJS app: logs, health, rate limits and OpenAPI. Official @nestjs/skills, installed with the Nest CLI.' } },
+  { name: 'nestjs-testing', source: 'nestjs/agent-skills', sourceLabel: { es: 'NestJS (generadas al crear la app con Nest CLI)', en: 'NestJS (generated when creating the app with Nest CLI)' }, category: 'backend', description: { es: 'Pruebas unitarias y e2e en NestJS. Oficial @nestjs/skills, instalada con Nest CLI.', en: 'Unit and end-to-end tests in NestJS. Official @nestjs/skills, installed with the Nest CLI.' } },
   { name: 'angular-developer', source: 'angular/skills', category: 'frontend', description: { es: 'Guía oficial de Angular: componentes, signals, formularios, DI, HTTP y enrutado.', en: 'Official Angular guidance: components, signals, forms, DI, HTTP and routing.' } },
   { name: 'angular-component', source: 'analogjs/angular-skills', category: 'frontend', description: { es: 'Componentes Angular standalone modernos con inputs/outputs basados en signals.', en: 'Modern Angular standalone components with signal-based inputs and outputs.' } },
   { name: 'angular-signals', source: 'analogjs/angular-skills', category: 'frontend', description: { es: 'Reactividad con signals, computed y effects en Angular.', en: 'Angular reactivity with signals, computed values and effects.' } },
@@ -96,23 +97,13 @@ export const repoSkills: RepoSkill[] = [
   { name: 'pwa-development', source: 'alinaqi/maggy', category: 'devops', description: { es: 'Desarrollo de aplicaciones web progresivas (PWA): manifest, service worker y offline.', en: 'Progressive web app development: manifest, service worker and offline support.' } },
   { name: 'git-commit', source: 'github/awesome-copilot', category: 'devops', description: { es: 'Redacta mensajes de commit claros y consistentes.', en: 'Writes clear, consistent Git commit messages.' } },
   { name: 'documentation-writer', source: 'github/awesome-copilot', category: 'ai', description: { es: 'Redacta documentación técnica clara: README, guías y referencias.', en: 'Writes clear technical documentation: READMEs, guides and references.' } },
-]
-
-export const unknownSkills: UnknownSkill[] = [
-  { name: 'nestjs', category: 'backend', description: { es: 'Fundamentos de NestJS: CLI, módulos y errores habituales. Parece un paquete externo; no figura con fuente en un lock.', en: 'NestJS basics: CLI, modules and common pitfalls. Looks like an upstream pack; not listed with a source in a lock file.' } },
-  { name: 'nestjs-auth', category: 'backend', description: { es: 'Autenticación y autorización en NestJS (sesiones, tokens y políticas). Sin fuente confirmada en un lock.', en: 'NestJS authentication and authorization (sessions, tokens and policies). No confirmed lock-file source.' } },
-  { name: 'nestjs-data', category: 'backend', description: { es: 'Persistencia en NestJS (ORM, migraciones y transacciones). Sin fuente confirmada en un lock.', en: 'NestJS persistence (ORM, migrations and transactions). No confirmed lock-file source.' } },
-  { name: 'nestjs-feature', category: 'backend', description: { es: 'Módulos, controladores, validación y endpoints HTTP en NestJS. Sin fuente confirmada en un lock.', en: 'NestJS modules, controllers, validation and HTTP endpoints. No confirmed lock-file source.' } },
-  { name: 'nestjs-production', category: 'backend', description: { es: 'Preparación de una app NestJS para producción: logs, salud, límites y OpenAPI. Sin fuente confirmada en un lock.', en: 'Production setup for a NestJS app: logs, health, rate limits and OpenAPI. No confirmed lock-file source.' } },
-  { name: 'nestjs-testing', category: 'backend', description: { es: 'Pruebas unitarias y e2e en NestJS. Sin fuente confirmada en un lock.', en: 'Unit and end-to-end tests in NestJS. No confirmed lock-file source.' } },
-  { name: 'entity-relationship-modeling', category: 'data', description: { es: 'Modelado entidad-relación, normalización y paso a SQL. La uso de forma global; no aparece con fuente en un lock.', en: 'Entity-relationship modeling, normalization and mapping to SQL. Installed globally; no source in a lock file.' } },
+  { name: 'entity-relationship-modeling', category: 'data', sourceLabel: { es: 'Uso global; no forma parte de @nestjs/skills ni aparece en un lock', en: 'Installed globally; not part of @nestjs/skills and not listed in a lock file' }, description: { es: 'Modelado entidad-relación, normalización y paso a SQL. Está en las skills globales; a diferencia de las de NestJS, no trae el marcador @nestjs/skills.', en: 'Entity-relationship modeling, normalization and mapping to SQL. Lives in the global skills folder; unlike the NestJS ones, it has no @nestjs/skills marker.' } },
 ]
 
 export const skillCounts = {
   custom: customSkills.length,
   repo: repoSkills.length,
-  unknown: unknownSkills.length,
-  total: customSkills.length + repoSkills.length + unknownSkills.length,
+  total: customSkills.length + repoSkills.length,
 }
 
 export const skillCategories: SkillCategory[] = ['backend', 'frontend', 'fullstack', 'ai', 'devops', 'data']

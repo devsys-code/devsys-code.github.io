@@ -118,7 +118,7 @@ export const Cv = () => {
               <H>{t.cv.ai}</H>
               <p className="text-sm leading-relaxed text-zinc-700">{t.cv.aiSummary}</p>
               <p className="mt-2 text-sm text-zinc-700">
-                {skillCounts.total} {t.ai.skillsWord}: {skillCounts.custom} {t.ai.custom.toLowerCase()} · {skillCounts.repo} {t.ai.repoShort} · {skillCounts.unknown} {t.ai.unknownShort}. n8n.
+                {skillCounts.total} {t.ai.skillsWord}: {skillCounts.custom} {t.ai.custom.toLowerCase()} · {skillCounts.repo} {t.ai.repoShort}. n8n.
               </p>
             </div>
 

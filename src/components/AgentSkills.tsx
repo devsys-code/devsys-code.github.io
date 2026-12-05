@@ -6,12 +6,11 @@ import {
   repoSkills,
   skillCategories,
   skillCounts,
-  unknownSkills,
   type SkillCategory,
 } from '../data/agentSkills'
 import { Badge, Section } from './ui'
 
-type Group = 'all' | 'custom' | 'repo' | 'unknown'
+type Group = 'all' | 'custom' | 'repo'
 
 const catKey = (c: SkillCategory) =>
   ({ backend: 'backend', frontend: 'frontend', fullstack: 'fullstack', ai: 'catAi', devops: 'devops', data: 'data' } as const)[c]
@@ -30,21 +29,14 @@ export const AgentSkills = () => {
     () => repoSkills.filter((s) => category === 'all' || s.category === category),
     [category],
   )
-  const unknowns = useMemo(
-    () => unknownSkills.filter((s) => category === 'all' || s.category === category),
-    [category],
-  )
-
   const visibleCount =
     (group === 'all' || group === 'custom' ? customs.length : 0) +
-    (group === 'all' || group === 'repo' ? repos.length : 0) +
-    (group === 'all' || group === 'unknown' ? unknowns.length : 0)
+    (group === 'all' || group === 'repo' ? repos.length : 0)
 
   const groups: { id: Group; label: string; count: number }[] = [
     { id: 'all', label: t.ai.all, count: skillCounts.total },
     { id: 'custom', label: t.ai.custom, count: skillCounts.custom },
     { id: 'repo', label: t.ai.repo, count: skillCounts.repo },
-    { id: 'unknown', label: t.ai.unknown, count: skillCounts.unknown },
   ]
 
   const toggle = (id: string) => setOpen((cur) => (cur === id ? null : id))
@@ -53,7 +45,7 @@ export const AgentSkills = () => {
     <Section id="ai" kicker={t.ai.kicker} title={t.ai.title}>
       <p className="max-w-3xl text-lg text-zinc-600 dark:text-zinc-400">{t.ai.intro}</p>
       <p className="mt-3 font-mono text-sm text-zinc-500 dark:text-zinc-400">
-        {skillCounts.total} {t.ai.skillsWord} · {skillCounts.custom} {t.ai.custom.toLowerCase()} · {skillCounts.repo} {t.ai.repoShort} · {skillCounts.unknown} {t.ai.unknownShort}
+        {skillCounts.total} {t.ai.skillsWord} · {skillCounts.custom} {t.ai.custom.toLowerCase()} · {skillCounts.repo} {t.ai.repoShort}
       </p>
 
       <div className="mt-8 flex flex-col gap-3">
@@ -171,16 +163,21 @@ export const AgentSkills = () => {
                           {expanded && (
                             <span className="mt-2 block text-sm font-sans leading-relaxed font-normal text-zinc-600 dark:text-zinc-400">
                               {tr(s.description)}
-                              <a
-                                href={`https://github.com/${s.source}`}
-                                target="_blank"
-                                rel="noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="mt-2 inline-flex items-center gap-1 font-medium text-brand-700 hover:underline dark:text-brand-400"
-                              >
-                                {t.ai.source}: {s.source}
-                                <ExternalLink className="size-3.5" aria-hidden="true" />
-                              </a>
+                              {s.sourceLabel && (
+                                <span className="mt-2 block text-xs font-medium text-zinc-500 dark:text-zinc-400">{tr(s.sourceLabel)}</span>
+                              )}
+                              {s.source && (
+                                <a
+                                  href={`https://github.com/${s.source}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="mt-2 inline-flex items-center gap-1 font-medium text-brand-700 hover:underline dark:text-brand-400"
+                                >
+                                  {t.ai.source}: {s.source}
+                                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                                </a>
+                              )}
                             </span>
                           )}
                         </button>
@@ -191,40 +188,6 @@ export const AgentSkills = () => {
               </div>
             )
           })}
-        </div>
-      )}
-
-      {(group === 'all' || group === 'unknown') && unknowns.length > 0 && (
-        <div className="mt-10">
-          <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
-            {t.ai.unknown}
-            <span className="ml-2 font-mono text-sm font-normal text-zinc-500">{unknowns.length}</span>
-          </h3>
-          <p className="mt-1 max-w-3xl text-sm text-zinc-600 dark:text-zinc-400">{t.ai.unknownDesc}</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {unknowns.map((s) => {
-              const id = `unk-${s.name}`
-              const expanded = open === id
-              return (
-                <li key={s.name} className={expanded ? 'w-full' : ''}>
-                  <button
-                    type="button"
-                    title={tr(s.description)}
-                    aria-expanded={expanded}
-                    onClick={() => toggle(id)}
-                    className={`rounded-full border border-dashed px-3 py-1.5 text-left text-sm transition ${
-                      expanded
-                        ? 'w-full rounded-2xl border-zinc-400 bg-zinc-50 p-4 dark:border-zinc-600 dark:bg-zinc-900'
-                        : 'border-zinc-300 bg-white font-mono text-[0.8rem] font-medium text-zinc-700 hover:border-brand-400 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-200'
-                    }`}
-                  >
-                    <code className="font-mono text-[0.8rem] font-semibold">{s.name}</code>
-                    {expanded && <span className="mt-2 block font-sans text-sm font-normal leading-relaxed text-zinc-600 dark:text-zinc-400">{tr(s.description)}</span>}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
         </div>
       )}
 

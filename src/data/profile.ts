@@ -1,7 +1,7 @@
 import type { L } from '../i18n/I18nProvider'
 
 // Reexportaciones para importaciones antiguas (las listas viven en agentSkills.ts)
-export { customSkills, repoSkills, unknownSkills, skillCounts } from './agentSkills'
+export { customSkills, repoSkills, skillCounts } from './agentSkills'
 
 export const profile = {
   brand: 'DevSys Code',
