@@ -1,7 +1,6 @@
 import { Download, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 import { education, experience, profile, projects, skillGroups } from '../data/profile'
-import { skillCounts } from '../data/agentSkills'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
 import { Logo } from './Logo'
 import { printCv } from './ui'
@@ -117,9 +116,6 @@ export const Cv = () => {
             <div className="cv-block">
               <H>{t.cv.ai}</H>
               <p className="text-sm leading-relaxed text-zinc-700">{t.cv.aiSummary}</p>
-              <p className="mt-2 text-sm text-zinc-700">
-                {skillCounts.total} {t.ai.skillsWord}: {skillCounts.custom} {t.ai.custom.toLowerCase()} · {skillCounts.repo} {t.ai.repoShort}. n8n.
-              </p>
             </div>
 
             <div className="cv-block">
