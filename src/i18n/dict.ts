@@ -2,7 +2,7 @@ const es = {
   nav: { about: 'Sobre mí', skills: 'Habilidades', projects: 'Proyectos', ai: 'IA', experience: 'Experiencia', education: 'Formación', cv: 'CV', contact: 'Contacto' },
   ui: {
     theme: 'Cambiar tema', light: 'Claro', dark: 'Oscuro', system: 'Sistema', language: 'Seleccionar idioma',
-    docTitle: 'DevSys Code · Daniel Alvarado — Full Stack + IA',
+    docTitle: 'DevSys Code',
     menu: 'Abrir menú', close: 'Cerrar menú', skipToContent: 'Saltar al contenido',
   },
   hero: {
@@ -21,7 +21,7 @@ const es = {
   skills: { kicker: 'Habilidades', title: 'Stack tecnológico', backend: 'Backend', frontend: 'Frontend', ai: 'IA y automatización', tools: 'Datos y herramientas' },
   projects: {
     kicker: 'Proyectos', title: 'Trabajo destacado',
-    private: 'Privado', publicTemplate: 'Plantilla pública', soon: 'Próximamente en GitHub', privateNote: 'Código privado · disponible bajo solicitud',
+    private: 'Privado', publicTemplate: 'Plantilla pública', soon: 'Próximamente en GitHub', privateNote: 'Código privado · disponible bajo solicitud', source: 'Código fuente', demo: 'Demo',
     status: 'Estado', stack: 'Stack', features: 'Funcionalidades',
   },
   ai: {
@@ -47,7 +47,7 @@ const en: Dict = {
   nav: { about: 'About', skills: 'Skills', projects: 'Projects', ai: 'AI', experience: 'Experience', education: 'Education', cv: 'Resume', contact: 'Contact' },
   ui: {
     theme: 'Toggle theme', light: 'Light', dark: 'Dark', system: 'System', language: 'Select language',
-    docTitle: 'DevSys Code · Daniel Alvarado — Full Stack + AI',
+    docTitle: 'DevSys Code',
     menu: 'Open menu', close: 'Close menu', skipToContent: 'Skip to content',
   },
   hero: {
@@ -66,7 +66,7 @@ const en: Dict = {
   skills: { kicker: 'Skills', title: 'Tech stack', backend: 'Backend', frontend: 'Frontend', ai: 'AI & automation', tools: 'Data & tools' },
   projects: {
     kicker: 'Projects', title: 'Featured work',
-    private: 'Private', publicTemplate: 'Public template', soon: 'Coming soon to GitHub', privateNote: 'Private code · available on request',
+    private: 'Private', publicTemplate: 'Public template', soon: 'Coming soon to GitHub', privateNote: 'Private code · available on request', source: 'Source code', demo: 'Demo',
     status: 'Status', stack: 'Stack', features: 'Features',
   },
   ai: {
