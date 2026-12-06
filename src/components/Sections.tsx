@@ -83,20 +83,25 @@ export const Projects = () => {
               {p.stack.map((s) => <li key={s}><Badge>{s}</Badge></li>)}
             </ul>
             <div className="mt-auto pt-7">
-              {p.repo || p.demo ? (
-                <div className="flex items-center gap-3">
-                  {p.repo && (
-                    <a href={p.repo} target="_blank" rel="noreferrer" aria-label={`${t.projects.source} · ${p.name}`} title={t.projects.source}
-                      className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
-                      <GithubIcon className="size-5" />
-                    </a>
-                  )}
-                  {p.demo && (
-                    <a href={p.demo} target="_blank" rel="noreferrer" aria-label={`${t.projects.demo} · ${p.name}`} title={t.projects.demo}
-                      className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
-                      <ExternalLink className="size-5" aria-hidden="true" />
-                    </a>
-                  )}
+              {p.repos?.length || p.demos?.length ? (
+                <div className="grid gap-4">
+                  {[
+                    { group: t.projects.source, links: p.repos, kind: 'repo' as const },
+                    { group: t.projects.demo, links: p.demos, kind: 'demo' as const },
+                  ].map(({ group, links, kind }) => links?.length ? (
+                    <div key={kind}>
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{group}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {links.map((l) => (
+                          <a key={l.href} href={l.href} target="_blank" rel="noreferrer" aria-label={`${group}: ${l.label} · ${p.name}`} title={`${group}: ${l.label}`}
+                            className="inline-flex h-10 items-center gap-2 rounded-xl border border-zinc-200 px-3 text-sm font-medium text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
+                            {kind === 'repo' ? <GithubIcon className="size-4" /> : l.api ? <Server className="size-4" aria-hidden="true" /> : <ExternalLink className="size-4" aria-hidden="true" />}
+                            {l.label}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null)}
                 </div>
               ) : (
                 <p className="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
