@@ -56,6 +56,8 @@ export const skillGroups: SkillGroup[] = [
   },
 ]
 
+export type ProjectLink = { label: string; href: string; api?: boolean }
+
 export type Project = {
   id: string
   name: string
@@ -65,8 +67,8 @@ export type Project = {
   status: L
   stack: string[]
   features: L[]
-  repo?: string
-  demo?: string
+  repos?: ProjectLink[]
+  demos?: ProjectLink[]
 }
 
 export const projects: Project[] = [
@@ -112,8 +114,18 @@ export const projects: Project[] = [
       { es: 'Soft delete, restore, paginación y filtros estándar', en: 'Soft delete, restore, pagination and standard filters' },
       { es: 'Contratos de API en Markdown para el frontend', en: 'Markdown API contracts for the frontend' },
     ],
-    repo: 'https://github.com/devsys-code/saas-starter',
-    demo: 'https://saas-starter-web-zykt.onrender.com',
+    repos: [
+      { label: 'NestJS', href: 'https://github.com/devsys-code/saas-starter/tree/main/bck-nestjs' },
+      { label: 'Django', href: 'https://github.com/devsys-code/saas-starter/tree/main/bck-django' },
+      { label: 'React', href: 'https://github.com/devsys-code/saas-starter/tree/main/frt-react' },
+      { label: 'Angular', href: 'https://github.com/devsys-code/saas-starter/tree/main/frt-angular' },
+    ],
+    demos: [
+      { label: 'Swagger NestJS', href: 'https://saas-starter-api-zykt.onrender.com/api', api: true },
+      { label: 'Swagger Django', href: 'https://saas-starter-django-zykt.onrender.com/api', api: true },
+      { label: 'App React', href: 'https://saas-starter-web-zykt.onrender.com' },
+      { label: 'App Angular', href: 'https://saas-starter-angular-zykt.onrender.com' },
+    ],
   },
 ]
 
