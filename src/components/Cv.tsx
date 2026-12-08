@@ -29,7 +29,7 @@ export const Cv = () => {
           <h2 id="cv-title" className="mt-3 font-serif text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">{t.cv.title}</h2>
         </div>
         <div className="sm:text-right">
-          <button type="button" onClick={() => printCv('CV-Derlys-Alvarado-Mendoza')} className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">
+          <button type="button" onClick={() => printCv(t.cv.fileName)} className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">
             <Download className="size-4" aria-hidden="true" />{t.cv.download}
           </button>
           <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">{t.cv.hint}</p>
@@ -38,24 +38,24 @@ export const Cv = () => {
 
       {/* Hoja del CV: siempre clara, como un documento */}
       <article className="cv-paper mx-auto max-w-[210mm] rounded-2xl border border-zinc-200 bg-white p-6 text-zinc-800 shadow-xl sm:p-10 dark:border-zinc-700">
-        <header className="cv-block flex flex-col gap-6 border-b-2 border-brand-700 pb-6 sm:flex-row sm:items-center print:flex-row print:items-center">
-          <img src={profile.avatar} alt="" width={120} height={120} className="size-28 rounded-xl object-cover ring-1 ring-zinc-200" />
+        <header className="cv-block flex flex-col gap-6 border-b-2 border-brand-700 pb-6 sm:flex-row sm:items-center print:flex-row print:items-center print:gap-4 print:pb-4">
+          <img src={profile.avatar} alt="" width={120} height={120} loading="lazy" decoding="async" className="size-28 rounded-xl object-cover object-top ring-1 ring-zinc-200 print:size-20" />
           <div>
             <Logo size="sm" wordmarkClassName="font-semibold tracking-wide text-brand-800" />
-            <h1 className="mt-2 font-serif text-3xl leading-tight font-semibold tracking-tight text-zinc-900 uppercase sm:text-[2rem]">{profile.name}</h1>
-            <p className="mt-1 text-lg font-medium text-brand-800">{t.hero.role}</p>
-            <p className="text-sm text-zinc-600">{tr(education.degree)} · {education.school}</p>
+            <h3 className="mt-2 font-serif text-3xl leading-tight font-semibold tracking-tight text-zinc-900 uppercase sm:text-[2rem] print:mt-1 print:text-2xl">{profile.name}</h3>
+            <p className="mt-1 text-lg font-medium text-brand-800 print:text-base">{t.hero.role}</p>
+            <p className="text-sm text-zinc-600 print:text-xs">{tr(education.degree)} · {education.school}</p>
           </div>
         </header>
 
-        <div className="mt-7 grid gap-8 sm:grid-cols-[1fr_2fr] print:grid-cols-[1fr_2fr]">
-          <aside className="space-y-7">
+        <div className="mt-7 grid gap-8 sm:grid-cols-[1fr_2fr] print:mt-4 print:grid-cols-[1fr_2.15fr] print:gap-5">
+          <aside className="space-y-7 print:space-y-4">
             <div className="cv-block">
               <H>{t.cv.contact}</H>
-              <ul className="space-y-2 text-[0.8rem]">
+              <ul className="space-y-2 text-[0.8rem] print:space-y-1 print:text-[11px]">
                 {contacts.map(({ Icon, label, href }) => (
                   <li key={label} className="flex items-start gap-2">
-                    <Icon className="mt-0.5 size-3.5 shrink-0 text-brand-700" aria-hidden="true" />
+                    <Icon className="mt-0.5 size-3.5 shrink-0 text-brand-700 print:size-3" aria-hidden="true" />
                     {href ? <a href={href} className="break-all hover:text-brand-700">{label}</a> : <span>{label}</span>}
                   </li>
                 ))}
@@ -64,7 +64,7 @@ export const Cv = () => {
 
             <div className="cv-block">
               <H>{t.cv.skills}</H>
-              <div className="space-y-3 text-[0.8rem]">
+              <div className="space-y-3 text-[0.8rem] print:space-y-2 print:text-[11px] print:leading-snug">
                 {skillGroups.map((g) => (
                   <div key={g.key}>
                     <p className="font-semibold text-zinc-900">{t.skills[g.key]}</p>
@@ -76,23 +76,23 @@ export const Cv = () => {
 
             <div className="cv-block">
               <H>{t.cv.languages}</H>
-              <p className="text-[0.8rem]">{t.cv.langEs}</p>
+              <p className="text-[0.8rem] print:text-[11px]">{t.cv.langEs}</p>
             </div>
           </aside>
 
-          <div className="space-y-7">
+          <div className="space-y-7 print:space-y-4">
             <div className="cv-block">
               <H>{t.cv.profile}</H>
-              <p className="text-sm leading-relaxed text-zinc-700">{t.hero.summary}</p>
+              <p className="text-sm leading-relaxed text-zinc-700 print:text-[11.5px] print:leading-snug">{t.cv.profileSummary}</p>
             </div>
 
             <div>
-              <H>{t.cv.experience}</H>
-              <ul className="space-y-4">
+              <H>{t.cv.specialties}</H>
+              <ul className="space-y-4 print:space-y-2.5">
                 {experience.map((e) => (
                   <li key={e.title.es} className="cv-block">
-                    <p className="font-semibold text-zinc-900">{tr(e.title)}</p>
-                    <p className="text-sm leading-relaxed text-zinc-700">{tr(e.description)}</p>
+                    <p className="font-semibold text-zinc-900 print:text-[12px]">{tr(e.title)}</p>
+                    <p className="text-sm leading-relaxed text-zinc-700 print:text-[11px] print:leading-snug">{tr(e.description)}</p>
                   </li>
                 ))}
               </ul>
@@ -100,28 +100,37 @@ export const Cv = () => {
 
             <div>
               <H>{t.cv.projects}</H>
-              <ul className="space-y-4">
+              <ul className="space-y-4 print:space-y-2.5">
                 {projects.map((p) => (
                   <li key={p.id} className="cv-block">
-                    <p className="font-semibold text-zinc-900">
-                      {p.name} <span className="text-xs font-medium text-zinc-500">· {p.visibility === 'private' ? t.projects.private : t.projects.publicTemplate}</span>
+                    <p className="font-semibold text-zinc-900 print:text-[12px]">
+                      {p.name} <span className="text-xs font-medium text-zinc-500 print:text-[10.5px]">· {p.visibility === 'private' ? t.projects.private : t.projects.publicTemplate}</span>
                     </p>
-                    <p className="text-sm leading-relaxed text-zinc-700">{tr(p.description)}</p>
-                    <p className="mt-1 text-xs text-zinc-500">{p.stack.join(' · ')}</p>
+                    <p className="text-sm leading-relaxed text-zinc-700 print:text-[11px] print:leading-snug">{tr(p.description)}</p>
+                    <p className="mt-1 text-xs text-zinc-500 print:text-[10px]">{p.stack.join(' · ')}</p>
+                    {p.visibility === 'public' && (p.repoRoot || p.implementations?.length) ? (
+                      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs print:mt-1 print:text-[10.5px]">
+                        {p.repoRoot && (
+                          <a href={p.repoRoot} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
+                            github.com/devsys-code/saas-starter
+                          </a>
+                        )}
+                        {p.implementations?.map((impl) => (
+                          <a key={impl.demoHref} href={impl.demoHref} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
+                            {impl.kind === 'api' ? `${impl.demoLabel} ${impl.label.replace('API ', '')}` : impl.label}
+                          </a>
+                        ))}
+                      </p>
+                    ) : null}
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="cv-block">
-              <H>{t.cv.ai}</H>
-              <p className="text-sm leading-relaxed text-zinc-700">{t.cv.aiSummary}</p>
-            </div>
-
-            <div className="cv-block">
               <H>{t.cv.education}</H>
-              <p className="font-semibold text-zinc-900">{tr(education.degree)}</p>
-              <p className="text-sm text-zinc-700">{education.school}</p>
+              <p className="font-semibold text-zinc-900 print:text-[12px]">{tr(education.degree)}</p>
+              <p className="text-sm text-zinc-700 print:text-[11px]">{education.school}</p>
             </div>
           </div>
         </div>

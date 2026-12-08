@@ -12,7 +12,7 @@ const areas = [
 export const AgentSkills = () => {
   const { t } = useI18n()
   return (
-    <Section id="ai" kicker={t.ai.kicker} title={t.ai.title}>
+    <Section id="ai" kicker={t.ai.kicker} title={t.ai.title} tinted>
       <p className="max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">{t.ai.intro}</p>
       <ul className="mt-10 grid gap-5 sm:grid-cols-2">
         {areas.map(({ key, Icon }) => (

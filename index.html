@@ -5,6 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DevSys Code</title>
+    <link rel="canonical" href="https://devsys-code.github.io/" />
     <meta name="description" content="DevSys Code — portafolio y currículo de Daniel Alvarado (Derlys Daniel Alvarado Mendoza), Analista de Sistemas y Desarrollador Web Full Stack + IA (Django, NestJS, FastAPI, React, Vue, Angular, n8n)." />
     <meta name="author" content="Daniel Alvarado · DevSys Code" />
     <meta property="og:title" content="DevSys Code · Daniel Alvarado — Full Stack + IA" />
@@ -13,7 +14,33 @@
     <meta property="og:url" content="https://devsys-code.github.io/" />
     <meta property="og:image" content="https://devsys-code.github.io/assets/foto-avatar.jpg" />
     <meta property="og:site_name" content="DevSys Code" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="DevSys Code · Daniel Alvarado — Full Stack + IA" />
+    <meta name="twitter:description" content="Desarrollador Web Full Stack + IA · Analista de Sistemas (UCLA) · DevSys Code" />
+    <meta name="twitter:image" content="https://devsys-code.github.io/assets/foto-avatar.jpg" />
     <meta name="theme-color" content="#0f766e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Derlys Daniel Alvarado Mendoza",
+        "alternateName": "Daniel Alvarado",
+        "jobTitle": "Full Stack Web Developer + AI",
+        "url": "https://devsys-code.github.io/",
+        "image": "https://devsys-code.github.io/assets/foto-avatar.jpg",
+        "sameAs": [
+          "https://github.com/devsys-code",
+          "https://www.linkedin.com/in/devsys-code/"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad Centroccidental Lisandro Alvarado (UCLA)"
+        }
+      }
+    </script>
     <script>
       // Aplica tema e idioma antes de pintar (evita parpadeo)
       (function () {
@@ -21,7 +48,8 @@
           var t = localStorage.getItem('theme') || 'system';
           var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
           document.documentElement.classList.toggle('dark', dark);
-          var l = localStorage.getItem('lang');
+          var q = new URLSearchParams(location.search).get('lang');
+          var l = q === 'es' || q === 'en' ? q : localStorage.getItem('lang');
           if (l === 'es' || l === 'en') document.documentElement.lang = l;
         } catch (e) {}
       })();

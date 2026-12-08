@@ -10,6 +10,8 @@ const I18nContext = createContext<Ctx | null>(null)
 
 const initialLang = (): Lang => {
   try {
+    const query = new URLSearchParams(window.location.search).get('lang')
+    if (query === 'es' || query === 'en') return query
     const saved = localStorage.getItem('lang')
     if (saved === 'es' || saved === 'en') return saved
   } catch { /* sin almacenamiento */ }

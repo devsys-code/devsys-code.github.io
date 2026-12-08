@@ -2,7 +2,6 @@ import { ArrowRight, Download, MapPin, Mail } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 import { profile } from '../data/profile'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
-import { Logo } from './Logo'
 import { printCv } from './ui'
 
 export const Hero = () => {
@@ -20,8 +19,7 @@ export const Hero = () => {
             <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-500 opacity-60" /><span className="relative inline-flex size-2 rounded-full bg-brand-500" /></span>
             {t.hero.available}
           </span>
-          <Logo size="sm" className="mt-6" wordmarkClassName="font-semibold tracking-tight text-brand-800 dark:text-brand-300" />
-          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">{t.hero.hello}</p>
+          <p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">{t.hero.hello}</p>
           <h1 className="mt-1 font-serif text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white">
             Daniel <span className="text-brand-700 dark:text-brand-400">Alvarado</span>
           </h1>
@@ -33,7 +31,7 @@ export const Hero = () => {
             <a href="#projects" className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
               {t.hero.ctaProjects}<ArrowRight className="size-4" aria-hidden="true" />
             </a>
-            <button type="button" onClick={() => printCv('CV-Derlys-Alvarado-Mendoza')} className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
+            <button type="button" onClick={() => printCv(t.cv.fileName)} className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
               <Download className="size-4" aria-hidden="true" />{t.hero.ctaCv}
             </button>
           </div>
@@ -44,22 +42,22 @@ export const Hero = () => {
               { href: profile.linkedin, label: 'LinkedIn', Icon: LinkedinIcon },
               { href: profile.whatsapp, label: 'WhatsApp', Icon: WhatsappIcon },
             ].map(({ href, label, Icon }) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
                 className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
                 <Icon />
               </a>
             ))}
-            <a href={`mailto:${profile.email}`} aria-label="Email" title={profile.email} className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
+            <a href={`mailto:${profile.email}`} aria-label={t.ui.emailLabel} title={profile.email} className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
               <Mail className="size-5" aria-hidden="true" />
             </a>
           </div>
         </div>
 
         <div className="animate-fade-up justify-self-center [animation-delay:150ms]">
-          <div className="relative animate-float">
-            <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand-400 to-brand-800 opacity-80 blur-sm dark:opacity-60" />
+          <div className="relative">
+            <div aria-hidden="true" className="absolute -inset-2 rounded-[2rem] border border-brand-500/20 bg-brand-500/5" />
             <img src={profile.avatar} alt={profile.shortName} width={480} height={480} fetchPriority="high"
-              className="relative size-64 rounded-[1.75rem] object-cover shadow-2xl ring-4 ring-white sm:size-80 dark:ring-zinc-900" />
+              className="relative size-64 rounded-[1.75rem] object-cover object-top shadow-xl ring-1 ring-zinc-200/80 sm:size-80 dark:ring-zinc-800" />
           </div>
         </div>
       </div>

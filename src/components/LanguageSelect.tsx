@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, ChevronDown, Globe } from 'lucide-react'
 import { useI18n, type Lang } from '../i18n/I18nProvider'
 
-const OPTIONS: { code: Lang; label: string; flag: string }[] = [
-  { code: 'es', label: 'Español', flag: '🇪🇸' },
-  { code: 'en', label: 'English', flag: '🇬🇧' },
+const OPTIONS: { code: Lang; label: string }[] = [
+  { code: 'es', label: 'Español' },
+  { code: 'en', label: 'English' },
 ]
 
 export const LanguageSelect = () => {
@@ -82,7 +82,7 @@ export const LanguageSelect = () => {
         onClick={() => setOpen((o) => !o)}
         className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800"
       >
-        <span aria-hidden="true" className="text-base leading-none">{current.flag}</span>
+        <Globe className="size-4 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
         <span className="hidden sm:inline">{current.label}</span>
         <span className="font-mono text-xs uppercase sm:hidden">{current.code}</span>
         <ChevronDown className={`size-3.5 shrink-0 transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -101,8 +101,8 @@ export const LanguageSelect = () => {
             <button
               key={o.code}
               type="button"
-              role="menuitem"
-              aria-current={o.code === lang ? 'true' : undefined}
+              role="menuitemradio"
+              aria-checked={o.code === lang}
               onClick={() => select(o.code)}
               className={`flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-sm ${
                 o.code === lang
@@ -110,7 +110,7 @@ export const LanguageSelect = () => {
                   : 'font-medium text-zinc-700 dark:text-zinc-200'
               } hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:outline-none dark:hover:bg-zinc-800 dark:focus-visible:bg-zinc-800`}
             >
-              <span aria-hidden="true" className="text-base leading-none">{o.flag}</span>
+              <span aria-hidden="true" className="font-mono text-xs uppercase text-zinc-500 dark:text-zinc-400">{o.code}</span>
               <span className="flex-1">{o.label}</span>
               {o.code === lang && <Check className="size-4 shrink-0" aria-hidden="true" />}
             </button>
