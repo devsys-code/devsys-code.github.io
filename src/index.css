@@ -42,14 +42,14 @@
 }
 
 /* ---------- Impresión: solo el CV, A4, colores reales ---------- */
-@page { size: A4; margin: 10mm 11mm; }
+@page { size: A4; margin: 0; }
 
 @media print {
   html, body { background: #fff !important; color: #111 !important; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .no-print { display: none !important; }
   #cv { padding: 0 !important; margin: 0 !important; background: #fff !important; }
-  #cv .cv-paper { box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; max-width: none !important; }
+  #cv .cv-paper { box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 10mm 11mm !important; max-width: none !important; }
   .cv-block { break-inside: avoid; }
   a { text-decoration: none !important; }
 }
