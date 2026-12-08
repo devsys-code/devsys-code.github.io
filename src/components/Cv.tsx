@@ -81,7 +81,7 @@ export const Cv = () => {
           <div className="space-y-7 print:space-y-4">
             <div className="cv-block">
               <H>{t.cv.profile}</H>
-              <p className="text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{t.cv.profileSummary}</p>
+              <p className="text-justify text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{t.cv.profileSummary}</p>
             </div>
 
             <div>
@@ -90,7 +90,7 @@ export const Cv = () => {
                 {experience.map((e) => (
                   <li key={e.title.es} className="cv-block">
                     <p className="font-semibold text-zinc-900 print:text-[13px]">{tr(e.title)}</p>
-                    <p className="text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{tr(e.description)}</p>
+                    <p className="text-justify text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{tr(e.description)}</p>
                   </li>
                 ))}
               </ul>
@@ -104,7 +104,7 @@ export const Cv = () => {
                     <p className="font-semibold text-zinc-900 print:text-[13px]">
                       {p.name} <span className="text-xs font-medium text-zinc-500 print:text-xs">· {p.visibility === 'private' ? t.projects.private : t.projects.publicTemplate}</span>
                     </p>
-                    <p className="text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{tr(p.description)}</p>
+                    <p className="text-justify text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{tr(p.description)}</p>
                     <p className="mt-1 text-xs text-zinc-500 print:text-xs">{p.stack.join(' · ')}</p>
                     {p.visibility === 'public' && (p.repoRoot || p.implementations?.length) ? (
                       <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs print:mt-1 print:text-xs">
