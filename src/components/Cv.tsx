@@ -40,7 +40,7 @@ export const Cv = () => {
         <header className="cv-block flex flex-col gap-6 border-b-2 border-brand-700 pb-6 sm:flex-row sm:items-center print:flex-row print:items-center print:gap-4 print:pb-4">
           <img src={profile.avatar} alt="" width={120} height={120} loading="lazy" decoding="async" className="size-28 rounded-xl object-cover object-top ring-1 ring-zinc-200 print:size-20" />
           <div className="min-w-0">
-            <h3 className="font-serif text-xl leading-tight font-semibold tracking-tight text-zinc-900 uppercase sm:text-[1.45rem] sm:whitespace-nowrap print:text-[1.35rem] print:whitespace-nowrap">{profile.name}</h3>
+            <h3 className="font-serif text-2xl leading-tight font-semibold tracking-tight text-zinc-900 uppercase sm:text-[1.7rem] sm:whitespace-nowrap print:text-[1.5rem] print:whitespace-nowrap">{profile.name}</h3>
             <p className="mt-1 text-lg font-medium text-brand-800 print:text-base">{t.hero.role}</p>
             <p className="text-sm text-zinc-600 print:text-xs">{tr(education.degree)} · {education.school}</p>
           </div>
