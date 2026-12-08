@@ -2,7 +2,6 @@ import { Download, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 import { education, experience, profile, projects, skillGroups } from '../data/profile'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
-import { Logo } from './Logo'
 import { printCv } from './ui'
 
 const H = ({ children }: { children: string }) => (
@@ -40,9 +39,8 @@ export const Cv = () => {
       <article className="cv-paper mx-auto max-w-[210mm] rounded-2xl border border-zinc-200 bg-white p-6 text-zinc-800 shadow-xl sm:p-10 dark:border-zinc-700">
         <header className="cv-block flex flex-col gap-6 border-b-2 border-brand-700 pb-6 sm:flex-row sm:items-center print:flex-row print:items-center print:gap-4 print:pb-4">
           <img src={profile.avatar} alt="" width={120} height={120} loading="lazy" decoding="async" className="size-28 rounded-xl object-cover object-top ring-1 ring-zinc-200 print:size-20" />
-          <div>
-            <Logo size="sm" wordmarkClassName="font-semibold tracking-wide text-brand-800" />
-            <h3 className="mt-2 font-serif text-3xl leading-tight font-semibold tracking-tight text-zinc-900 uppercase sm:text-[2rem] print:mt-1 print:text-2xl">{profile.name}</h3>
+          <div className="min-w-0">
+            <h3 className="font-serif text-xl leading-tight font-semibold tracking-tight text-zinc-900 uppercase sm:text-[1.45rem] sm:whitespace-nowrap print:text-[1.35rem] print:whitespace-nowrap">{profile.name}</h3>
             <p className="mt-1 text-lg font-medium text-brand-800 print:text-base">{t.hero.role}</p>
             <p className="text-sm text-zinc-600 print:text-xs">{tr(education.degree)} · {education.school}</p>
           </div>
