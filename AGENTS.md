@@ -6,5 +6,5 @@
 - Todo lo que no sea el CV lleva la clase `no-print`; el CV (`#cv`) es lo único que se imprime.
 - Proyectos privados (PROJ_FAST) nunca llevan enlace al código.
 - Funciones flecha en componentes y helpers.
-- Skills: `.agents/skills/` (tailwind-design-system, tailwindcss-mobile-first, tailwindcss-animations, vercel-react-best-practices, react-doctor).
+- Skills: `.agents/skills/` (tailwind-design-system, tailwindcss-mobile-first, tailwindcss-animations, vercel-react-best-practices, react-doctor, deploy-portfolio).
 - Verificación tras cambios: `npm run lint` y `npm run build`.
