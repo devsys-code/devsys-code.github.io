@@ -1,4 +1,4 @@
-import { ArrowRight, Download, MapPin, Mail } from 'lucide-react'
+import { ArrowRight, Download, MapPin } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 import { profile } from '../data/profile'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
@@ -47,9 +47,6 @@ export const Hero = () => {
                 <Icon />
               </a>
             ))}
-            <a href={`mailto:${profile.email}`} aria-label={t.ui.emailLabel} title={profile.email} className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-600 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-brand-300">
-              <Mail className="size-5" aria-hidden="true" />
-            </a>
           </div>
         </div>
 
