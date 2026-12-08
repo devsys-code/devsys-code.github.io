@@ -5,7 +5,7 @@ import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
 import { printCv } from './ui'
 
 const H = ({ children }: { children: string }) => (
-  <h3 className="mb-3 border-b border-brand-700/30 pb-1.5 font-mono text-[0.7rem] font-bold tracking-[0.22em] text-brand-800 uppercase">{children}</h3>
+  <h3 className="mb-3 border-b border-brand-700/30 pb-1.5 font-mono text-xs font-bold tracking-[0.22em] text-brand-800 uppercase">{children}</h3>
 )
 
 export const Cv = () => {
@@ -50,7 +50,7 @@ export const Cv = () => {
           <aside className="space-y-7 print:space-y-4">
             <div className="cv-block">
               <H>{t.cv.contact}</H>
-              <ul className="space-y-2 text-[0.8rem] print:space-y-1 print:text-[11px]">
+              <ul className="space-y-2 text-[0.8rem] print:space-y-1 print:text-xs">
                 {contacts.map(({ Icon, label, href }) => (
                   <li key={label} className="flex items-start gap-2">
                     <Icon className="mt-0.5 size-3.5 shrink-0 text-brand-700 print:size-3" aria-hidden="true" />
@@ -62,7 +62,7 @@ export const Cv = () => {
 
             <div className="cv-block">
               <H>{t.cv.skills}</H>
-              <div className="space-y-3 text-[0.8rem] print:space-y-2 print:text-[11px] print:leading-snug">
+              <div className="space-y-3 text-[0.8rem] print:space-y-2 print:text-xs print:leading-snug">
                 {skillGroups.map((g) => (
                   <div key={g.key}>
                     <p className="font-semibold text-zinc-900">{t.skills[g.key]}</p>
@@ -74,14 +74,14 @@ export const Cv = () => {
 
             <div className="cv-block">
               <H>{t.cv.languages}</H>
-              <p className="text-[0.8rem] print:text-[11px]">{t.cv.langEs}</p>
+              <p className="text-[0.8rem] print:text-xs">{t.cv.langEs}</p>
             </div>
           </aside>
 
           <div className="space-y-7 print:space-y-4">
             <div className="cv-block">
               <H>{t.cv.profile}</H>
-              <p className="text-sm leading-relaxed text-zinc-700 print:text-[11.5px] print:leading-snug">{t.cv.profileSummary}</p>
+              <p className="text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{t.cv.profileSummary}</p>
             </div>
 
             <div>
@@ -89,8 +89,8 @@ export const Cv = () => {
               <ul className="space-y-4 print:space-y-2.5">
                 {experience.map((e) => (
                   <li key={e.title.es} className="cv-block">
-                    <p className="font-semibold text-zinc-900 print:text-[12px]">{tr(e.title)}</p>
-                    <p className="text-sm leading-relaxed text-zinc-700 print:text-[11px] print:leading-snug">{tr(e.description)}</p>
+                    <p className="font-semibold text-zinc-900 print:text-[13px]">{tr(e.title)}</p>
+                    <p className="text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{tr(e.description)}</p>
                   </li>
                 ))}
               </ul>
@@ -101,13 +101,13 @@ export const Cv = () => {
               <ul className="space-y-4 print:space-y-2.5">
                 {projects.map((p) => (
                   <li key={p.id} className="cv-block">
-                    <p className="font-semibold text-zinc-900 print:text-[12px]">
-                      {p.name} <span className="text-xs font-medium text-zinc-500 print:text-[10.5px]">· {p.visibility === 'private' ? t.projects.private : t.projects.publicTemplate}</span>
+                    <p className="font-semibold text-zinc-900 print:text-[13px]">
+                      {p.name} <span className="text-xs font-medium text-zinc-500 print:text-xs">· {p.visibility === 'private' ? t.projects.private : t.projects.publicTemplate}</span>
                     </p>
-                    <p className="text-sm leading-relaxed text-zinc-700 print:text-[11px] print:leading-snug">{tr(p.description)}</p>
-                    <p className="mt-1 text-xs text-zinc-500 print:text-[10px]">{p.stack.join(' · ')}</p>
+                    <p className="text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{tr(p.description)}</p>
+                    <p className="mt-1 text-xs text-zinc-500 print:text-xs">{p.stack.join(' · ')}</p>
                     {p.visibility === 'public' && (p.repoRoot || p.implementations?.length) ? (
-                      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs print:mt-1 print:text-[10.5px]">
+                      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs print:mt-1 print:text-xs">
                         {p.repoRoot && (
                           <a href={p.repoRoot} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
                             github.com/devsys-code/saas-starter
@@ -127,8 +127,8 @@ export const Cv = () => {
 
             <div className="cv-block">
               <H>{t.cv.education}</H>
-              <p className="font-semibold text-zinc-900 print:text-[12px]">{tr(education.degree)}</p>
-              <p className="text-sm text-zinc-700 print:text-[11px]">{education.school}</p>
+              <p className="font-semibold text-zinc-900 print:text-[13px]">{tr(education.degree)}</p>
+              <p className="text-sm text-zinc-700 print:text-xs">{education.school}</p>
             </div>
           </div>
         </div>
