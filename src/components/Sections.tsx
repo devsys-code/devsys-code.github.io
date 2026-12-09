@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Bot, Check, CheckCircle2, ChevronDown, Code2, Copy, Database, ExternalLink, GitBranch, Globe, GraduationCap, KeyRound, Layers, Lock, Mail, Server, Workflow } from 'lucide-react'
+import { Bot, Check, CheckCircle2, ChevronDown, Code2, Copy, Database, ExternalLink, GitBranch, Globe, GraduationCap, KeyRound, Layers, Lock, Server, Workflow } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
-import { education, experience, profile, projects, skillGroups, type DemoCredentials } from '../data/profile'
+import { education, experience, projects, skillGroups, type DemoCredentials } from '../data/profile'
 import { Badge, Card, Section } from './ui'
 import { GithubIcon } from './BrandIcons'
 
@@ -237,22 +237,24 @@ export const Projects = () => {
                           {impl.label}
                         </p>
                         <div className="flex items-center gap-2">
-                          <a
-                            href={impl.demoHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${impl.demoLabel}: ${impl.label} · ${p.name}`}
-                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand-700 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-800"
-                          >
-                            {impl.demoLabel}
-                            <ExternalLink className="size-3" aria-hidden="true" />
-                          </a>
+                          {impl.demoHref && impl.demoLabel && (
+                            <a
+                              href={impl.demoHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${impl.demoLabel}: ${impl.label} · ${p.name}`}
+                              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand-700 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-800"
+                            >
+                              {impl.demoLabel}
+                              <ExternalLink className="size-3" aria-hidden="true" />
+                            </a>
+                          )}
                           <a
                             href={impl.repoHref}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${t.projects.code}: ${impl.label} · ${p.name}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-brand-300"
+                            className={`inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-brand-300 ${!impl.demoHref ? 'flex-1 justify-center' : ''}`}
                           >
                             <GithubIcon className="size-3.5" />
                             {t.projects.code}
@@ -262,7 +264,9 @@ export const Projects = () => {
                     ))}
                   </div>
                   {p.demoCredentials && <DemoCredentialsBox credentials={p.demoCredentials} />}
-                  <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">{t.projects.renderHint}</p>
+                  {p.implementations.some((impl) => impl.demoHref) && t.projects.renderHint && (
+                    <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">{t.projects.renderHint}</p>
+                  )}
                 </div>
               ) : p.visibility === 'private' ? (
                 <div className="space-y-4">
@@ -274,19 +278,6 @@ export const Projects = () => {
                       </ul>
                     </div>
                   ) : null}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-5 dark:border-zinc-800">
-                    <p className="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
-                      <Lock className="size-4" aria-hidden="true" />
-                      {t.projects.privateNote}
-                    </p>
-                    <a
-                      href={`mailto:${profile.email}?subject=${encodeURIComponent(t.projects.requestDemoSubject)}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-800 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:text-brand-300"
-                    >
-                      <Mail className="size-3.5" aria-hidden="true" />
-                      {t.projects.requestDemo}
-                    </a>
-                  </div>
                 </div>
               ) : (
                 <p className="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">

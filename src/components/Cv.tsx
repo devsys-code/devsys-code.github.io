@@ -113,11 +113,17 @@ export const Cv = () => {
                             github.com/devsys-code/saas-starter
                           </a>
                         )}
-                        {p.implementations?.map((impl) => (
-                          <a key={impl.demoHref} href={impl.demoHref} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
-                            {impl.kind === 'api' ? `${impl.demoLabel} ${impl.label.replace('API ', '')}` : impl.label}
-                          </a>
-                        ))}
+                        {p.implementations?.map((impl) => {
+                          const href = impl.demoHref ?? impl.repoHref
+                          const label = impl.demoHref && impl.demoLabel
+                            ? (impl.kind === 'api' ? `${impl.demoLabel} ${impl.label.replace('API ', '')}` : impl.label)
+                            : impl.label
+                          return (
+                            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
+                              {label}
+                            </a>
+                          )
+                        })}
                       </p>
                     ) : null}
                   </li>

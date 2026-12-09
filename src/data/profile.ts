@@ -64,8 +64,8 @@ export const skillGroups: SkillGroup[] = [
 export type ProjectImplementation = {
   label: string
   kind: 'app' | 'api'
-  demoLabel: string
-  demoHref: string
+  demoLabel?: string
+  demoHref?: string
   repoHref: string
 }
 
@@ -153,12 +153,12 @@ export const projects: Project[] = [
       en: 'Public multi-stack template to bootstrap SaaS systems',
     },
     description: {
-      es: 'Monorepo base con un mismo dominio SaaS implementado en dos backends intercambiables (NestJS + Fastify + Prisma y Django + DRF) sobre PostgreSQL, y dos frontends (React y Angular). Incluye autenticación JWT con refresh y logout, roles por inquilino, CRUD con borrado lógico y restauración, paginación, filtros, contratos de API en Markdown y flujo guiado por skills de IA.',
-      en: 'Base monorepo implementing one shared SaaS domain across two interchangeable backends (NestJS + Fastify + Prisma and Django + DRF) on PostgreSQL, and two frontends (React and Angular). Includes JWT auth with refresh and logout, tenant-scoped roles, CRUD with soft delete and restore, pagination, filters, Markdown API contracts, and an AI-agent skills workflow.',
+      es: 'Monorepo base con un mismo dominio SaaS implementado con backend en NestJS + Fastify + Prisma sobre PostgreSQL y frontend en React. Incluye autenticación JWT con refresh y logout, roles por inquilino, CRUD con borrado lógico y restauración, paginación, filtros, contratos de API en Markdown y flujo guiado por skills de IA.',
+      en: 'Base monorepo implementing one shared SaaS domain with a NestJS + Fastify + Prisma backend on PostgreSQL and a React frontend. Includes JWT auth with refresh and logout, tenant-scoped roles, CRUD with soft delete and restore, pagination, filters, Markdown API contracts, and an AI-agent skills workflow.',
     },
     visibility: 'public',
-    status: { es: 'Activo · 4 demos en vivo', en: 'Active · 4 live demos' },
-    stack: ['NestJS 12', 'Fastify', 'Prisma 7', 'Django', 'DRF', 'PostgreSQL', 'Swagger', 'React 19', 'Angular', 'Vite 8', 'TypeScript'],
+    status: { es: 'Activo · Código en GitHub', en: 'Active · Public on GitHub' },
+    stack: ['NestJS 12', 'Fastify', 'Prisma 7', 'PostgreSQL', 'Swagger', 'React 19', 'Vite 8', 'TypeScript'],
     features: [
       { es: 'Módulos: tenant, suscripción, pago, usuario, persona y tarea', en: 'Modules: tenant, subscription, payment, user, person and task' },
       { es: 'Roles tenant, admin, member y viewer con políticas', en: 'Tenant, admin, member and viewer roles with policies' },
@@ -171,30 +171,19 @@ export const projects: Project[] = [
         en: 'Avoid rebuilding authentication, multi-tenancy, roles and CRUD patterns from scratch for every new SaaS project.',
       },
       architecture: {
-        es: 'Monorepo con dos backends intercambiables (NestJS + Fastify + Prisma y Django + DRF) sobre PostgreSQL y dos frontends (React y Angular) guiados por contratos de API en Markdown.',
-        en: 'Monorepo with two interchangeable backends (NestJS + Fastify + Prisma and Django + DRF) on PostgreSQL and two frontends (React and Angular) guided by Markdown API contracts.',
+        es: 'Monorepo con backend en NestJS + Fastify + Prisma sobre PostgreSQL y frontend en React guiados por contratos de API en Markdown.',
+        en: 'Monorepo with a NestJS + Fastify + Prisma backend on PostgreSQL and a React frontend guided by Markdown API contracts.',
       },
       outcome: {
-        es: 'Base reutilizable diseñada para evolucionar con agentes de IA mediante skills y verificable en 4 demos en vivo y 4 repositorios públicos.',
-        en: 'Reusable foundation designed to evolve with AI agents via skills, verifiable across 4 live demos and 4 public repositories.',
+        es: 'Base reutilizable diseñada para evolucionar con agentes de IA mediante skills, con 2 implementaciones públicas en GitHub (React y NestJS).',
+        en: 'Reusable foundation designed to evolve with AI agents via skills, with 2 public implementations on GitHub (React and NestJS).',
       },
     },
     repoRoot: 'https://github.com/devsys-code/saas-starter',
     implementations: [
-      { label: 'App React', kind: 'app', demoLabel: 'Demo', demoHref: 'https://saas-starter-web-zykt.onrender.com', repoHref: 'https://github.com/devsys-code/saas-starter/tree/main/frt-react' },
-      { label: 'App Angular', kind: 'app', demoLabel: 'Demo', demoHref: 'https://saas-starter-angular-zykt.onrender.com', repoHref: 'https://github.com/devsys-code/saas-starter/tree/main/frt-angular' },
-      { label: 'API NestJS', kind: 'api', demoLabel: 'Swagger', demoHref: 'https://saas-starter-api-zykt.onrender.com/api', repoHref: 'https://github.com/devsys-code/saas-starter/tree/main/bck-nestjs' },
-      { label: 'API Django', kind: 'api', demoLabel: 'Swagger', demoHref: 'https://saas-starter-django-zykt.onrender.com/api', repoHref: 'https://github.com/devsys-code/saas-starter/tree/main/bck-django' },
+      { label: 'App React', kind: 'app', repoHref: 'https://github.com/devsys-code/saas-starter/tree/main/frt-react' },
+      { label: 'API NestJS', kind: 'api', repoHref: 'https://github.com/devsys-code/saas-starter/tree/main/bck-nestjs' },
     ],
-    demoCredentials: {
-      password: 'pass123*',
-      accounts: [
-        { role: 'tenant', email: 'user1@tenant1.com', scope: { es: 'Superadmin · todos los tenants, suscripciones y pagos', en: 'Superadmin · all tenants, subscriptions and payments' } },
-        { role: 'admin', email: 'user1@tenant2.com', scope: { es: 'Usuarios, personas y tareas (Tenant 2)', en: 'Users, people and tasks (Tenant 2)' } },
-        { role: 'member', email: 'user2@tenant2.com', scope: { es: 'Lectura y escritura (Tenant 2)', en: 'Read & write (Tenant 2)' } },
-        { role: 'viewer', email: 'user81@tenant2.com', scope: { es: 'Solo lectura (Tenant 2)', en: 'Read-only (Tenant 2)' } },
-      ],
-    },
   },
 ]
 
