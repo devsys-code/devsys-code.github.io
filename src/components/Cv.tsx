@@ -74,7 +74,10 @@ export const Cv = () => {
 
             <div className="cv-block">
               <H>{t.cv.languages}</H>
-              <p className="text-[0.8rem] print:text-xs">{t.cv.langEs}</p>
+              <ul className="space-y-1 text-[0.8rem] print:text-xs">
+                <li>{t.cv.langEs}</li>
+                <li>{t.cv.langEn}</li>
+              </ul>
             </div>
           </aside>
 
@@ -106,13 +109,33 @@ export const Cv = () => {
                     </p>
                     <p className="text-justify text-sm leading-relaxed text-zinc-700 print:text-xs print:leading-snug">{tr(p.description)}</p>
                     <p className="mt-1 text-xs text-zinc-500 print:text-xs">{p.stack.join(' · ')}</p>
-                    {p.visibility === 'public' && (p.repoRoot || p.implementations?.length) ? (
+                    {p.visibility === 'public' && (p.repoRoot || p.demoPairs?.length || p.implementations?.length) ? (
                       <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs print:mt-1 print:text-xs">
                         {p.repoRoot && (
                           <a href={p.repoRoot} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
                             github.com/devsys-code/saas-starter
                           </a>
                         )}
+                        {p.documentationHref && (
+                          <a href={p.documentationHref} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
+                            {t.projects.documentation}
+                          </a>
+                        )}
+                        {p.skillsHref && (
+                          <a href={p.skillsHref} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
+                            {t.projects.aiSkills}
+                          </a>
+                        )}
+                        {p.demoPairs?.map((pair) => (
+                          <span key={pair.demoHref} className="flex flex-wrap gap-x-3 gap-y-1">
+                            <a href={pair.demoHref} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
+                              {tr(pair.stack)} · {t.projects.liveDemo}
+                            </a>
+                            <a href={pair.apiHref} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-800 underline decoration-brand-800/40 underline-offset-2 hover:decoration-brand-800">
+                              {tr(pair.stack)} · {pair.apiLabel}
+                            </a>
+                          </span>
+                        ))}
                         {p.implementations?.map((impl) => {
                           const href = impl.demoHref ?? impl.repoHref
                           const label = impl.demoHref && impl.demoLabel

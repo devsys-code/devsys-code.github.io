@@ -86,6 +86,15 @@ export type DemoCredentials = {
   accounts: DemoAccount[]
 }
 
+export type DemoPair = {
+  stack: L
+  demoHref: string
+  apiLabel: string
+  apiHref: string
+  frontendRepoHref: string
+  backendRepoHref: string
+}
+
 export type Project = {
   id: string
   name: string
@@ -98,6 +107,10 @@ export type Project = {
   caseStudy?: ProjectCaseStudy
   deliverables?: L[]
   repoRoot?: string
+  documentationHref?: string
+  skillsHref?: string
+  badges?: L[]
+  demoPairs?: DemoPair[]
   implementations?: ProjectImplementation[]
   demoCredentials?: DemoCredentials
 }
@@ -147,42 +160,85 @@ export const projects: Project[] = [
   },
   {
     id: 'test001',
-    name: 'SaaS Starter · Plantilla multi-tenant',
+    name: 'SaaS Starter · Monorepo Multi-Tenant 3x3',
     tagline: {
-      es: 'Plantilla pública multi-stack para arrancar sistemas SaaS',
-      en: 'Public multi-stack template to bootstrap SaaS systems',
+      es: 'Un mismo dominio SaaS multi-moneda en 3 stacks completos, guiado por contratos y skills de IA',
+      en: 'One multi-currency SaaS domain across 3 complete stacks, guided by contracts and AI skills',
     },
     description: {
-      es: 'Monorepo base con un mismo dominio SaaS implementado con backend en NestJS + Fastify + Prisma sobre PostgreSQL y frontend en React. Incluye autenticación JWT con refresh y logout, roles por inquilino, CRUD con borrado lógico y restauración, paginación, filtros, contratos de API en Markdown y flujo guiado por skills de IA.',
-      en: 'Base monorepo implementing one shared SaaS domain with a NestJS + Fastify + Prisma backend on PostgreSQL and a React frontend. Includes JWT auth with refresh and logout, tenant-scoped roles, CRUD with soft delete and restore, pagination, filters, Markdown API contracts, and an AI-agent skills workflow.',
+      es: 'Plataforma base multi-tenant y multi-moneda implementada con paridad funcional en Django + Angular, NestJS + React y FastAPI + Vue sobre PostgreSQL. Incluye autenticación JWT con refresh y logout, RBAC por inquilino, 9 módulos (uth, tnt, usr/usr, usr/per, sub/sub, sub/pay, fin/cur, fin/rat, tsk), exportación a PDF/Excel/XML/ZIP, pruebas automatizadas y flujo de ingeniería guiado por skills de IA en .agents/skills/.',
+      en: 'A multi-tenant, multi-currency foundation with functional parity across Django + Angular, NestJS + React, and FastAPI + Vue on PostgreSQL. Includes JWT authentication with refresh and logout, tenant-scoped RBAC, 9 modules (uth, tnt, usr/usr, usr/per, sub/sub, sub/pay, fin/cur, fin/rat, tsk), PDF/Excel/XML/ZIP exports, automated tests, and an engineering workflow guided by AI skills in .agents/skills/.',
     },
     visibility: 'public',
-    status: { es: 'Activo · Código en GitHub', en: 'Active · Public on GitHub' },
-    stack: ['NestJS 12', 'Fastify', 'Prisma 7', 'PostgreSQL', 'Swagger', 'React 19', 'Vite 8', 'TypeScript'],
+    status: { es: 'Demos en vivo · Código público', en: 'Live demos · Public code' },
+    badges: [
+      { es: 'Plantilla pública', en: 'Public template' },
+      { es: '3 Backends + 3 Frontends', en: '3 Backends + 3 Frontends' },
+      { es: 'Demos en vivo', en: 'Live demos' },
+    ],
+    stack: ['Django 6', 'FastAPI', 'NestJS 12', 'Angular 22', 'React 19', 'Vue 3.5', 'PostgreSQL', 'Prisma 7', 'TypeScript', 'Skills IA'],
     features: [
-      { es: 'Módulos: tenant, suscripción, pago, usuario, persona y tarea', en: 'Modules: tenant, subscription, payment, user, person and task' },
-      { es: 'Roles tenant, admin, member y viewer con políticas', en: 'Tenant, admin, member and viewer roles with policies' },
-      { es: 'Soft delete, restore, paginación y filtros estándar', en: 'Soft delete, restore, pagination and standard filters' },
-      { es: 'Contratos de API en Markdown compartidos entre stacks', en: 'Shared Markdown API contracts across stacks' },
+      { es: 'Autenticación JWT con refresh/logout y RBAC por inquilino', en: 'JWT authentication with refresh/logout and tenant-scoped RBAC' },
+      { es: 'Nueve módulos de identidad, usuarios, suscripciones, finanzas y tareas', en: 'Nine identity, user, subscription, finance, and task modules' },
+      { es: 'Exportaciones PDF, Excel, XML y ZIP con pruebas automatizadas', en: 'PDF, Excel, XML, and ZIP exports with automated tests' },
+      { es: 'Contratos compartidos y skills de IA en .agents/skills/', en: 'Shared contracts and AI skills in .agents/skills/' },
     ],
     caseStudy: {
       challenge: {
-        es: 'Evitar reconstruir desde cero autenticación, multi-tenancy, roles y patrones CRUD en cada nuevo proyecto SaaS.',
-        en: 'Avoid rebuilding authentication, multi-tenancy, roles and CRUD patterns from scratch for every new SaaS project.',
+        es: 'Evitar reconstruir desde cero una base SaaS multi-tenant y multi-moneda, manteniendo el mismo dominio en stacks tecnológicos distintos.',
+        en: 'Avoid rebuilding a multi-tenant, multi-currency SaaS foundation while keeping the same domain across different technology stacks.',
       },
       architecture: {
-        es: 'Monorepo con backend en NestJS + Fastify + Prisma sobre PostgreSQL y frontend en React guiados por contratos de API en Markdown.',
-        en: 'Monorepo with a NestJS + Fastify + Prisma backend on PostgreSQL and a React frontend guided by Markdown API contracts.',
+        es: 'Monorepo con Django + Angular, NestJS + React y FastAPI + Vue sobre PostgreSQL, guiado por contratos y skills de IA.',
+        en: 'Monorepo with Django + Angular, NestJS + React, and FastAPI + Vue on PostgreSQL, guided by API contracts and AI skills.',
       },
       outcome: {
-        es: 'Base reutilizable diseñada para evolucionar con agentes de IA mediante skills, con 2 implementaciones públicas en GitHub (React y NestJS).',
-        en: 'Reusable foundation designed to evolve with AI agents via skills, with 2 public implementations on GitHub (React and NestJS).',
+        es: 'Tres implementaciones con paridad funcional, seis servicios de demo/API publicados y una base reutilizable para nuevos productos SaaS.',
+        en: 'Three functionally equivalent implementations, six published demo/API services, and a reusable foundation for new SaaS products.',
       },
     },
     repoRoot: 'https://github.com/devsys-code/saas-starter',
-    implementations: [
-      { label: 'App React', kind: 'app', repoHref: 'https://github.com/devsys-code/saas-starter/tree/main/frt-react' },
-      { label: 'API NestJS', kind: 'api', repoHref: 'https://github.com/devsys-code/saas-starter/tree/main/bck-nestjs' },
+    documentationHref: 'https://github.com/devsys-code/saas-starter#documentacion',
+    skillsHref: 'https://github.com/devsys-code/saas-starter/tree/main/.agents/skills',
+    demoPairs: [
+      {
+        stack: { es: 'Django 6 + Angular 22', en: 'Django 6 + Angular 22' },
+        demoHref: 'https://saas-starter-frt-ng.onrender.com',
+        apiLabel: 'API',
+        apiHref: 'https://saas-starter-bck-dj.onrender.com',
+        frontendRepoHref: 'https://github.com/devsys-code/saas-starter/tree/main/frt-ng',
+        backendRepoHref: 'https://github.com/devsys-code/saas-starter/tree/main/bck-dj',
+      },
+      {
+        stack: { es: 'NestJS 12 + React 19', en: 'NestJS 12 + React 19' },
+        demoHref: 'https://saas-starter-frt-rx.onrender.com',
+        apiLabel: 'Swagger',
+        apiHref: 'https://saas-starter-bck-ns.onrender.com/docs',
+        frontendRepoHref: 'https://github.com/devsys-code/saas-starter/tree/main/frt-rx',
+        backendRepoHref: 'https://github.com/devsys-code/saas-starter/tree/main/bck-ns',
+      },
+      {
+        stack: { es: 'FastAPI + Vue 3.5', en: 'FastAPI + Vue 3.5' },
+        demoHref: 'https://saas-starter-frt-vu.onrender.com',
+        apiLabel: 'OpenAPI',
+        apiHref: 'https://saas-starter-bck-fa.onrender.com/docs',
+        frontendRepoHref: 'https://github.com/devsys-code/saas-starter/tree/main/frt-vu',
+        backendRepoHref: 'https://github.com/devsys-code/saas-starter/tree/main/bck-fa',
+      },
+    ],
+    demoCredentials: {
+      password: 'Demo123!',
+      accounts: [
+        { role: 'Tenant', email: 'tenant@us.demo.local', scope: { es: 'Estados Unidos', en: 'United States' } },
+        { role: 'Admin', email: 'admin@ve.demo.local', scope: { es: 'Venezuela', en: 'Venezuela' } },
+        { role: 'Admin', email: 'admin@es.demo.local', scope: { es: 'España', en: 'Spain' } },
+        { role: 'Viewer', email: 'viewer@us.demo.local', scope: { es: 'Estados Unidos', en: 'United States' } },
+      ],
+    },
+    deliverables: [
+      { es: 'Django 6 + Angular 22', en: 'Django 6 + Angular 22' },
+      { es: 'NestJS 12 + React 19', en: 'NestJS 12 + React 19' },
+      { es: 'FastAPI + Vue 3.5', en: 'FastAPI + Vue 3.5' },
     ],
   },
 ]

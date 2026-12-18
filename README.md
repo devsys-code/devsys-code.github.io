@@ -1,6 +1,6 @@
 # DevSys Code · Portafolio de Daniel Alvarado
 
-Sitio profesional de **DevSys Code**, el portafolio y currículo de **Daniel Alvarado** (Derlys Daniel Alvarado Mendoza), Analista de Sistemas (UCLA) y Desarrollador Web Full Stack + IA.
+Sitio profesional de **DevSys Code**, el portafolio y currículo de **Daniel Alvarado** (Derlys Daniel Alvarado Mendoza), Analista de Sistemas (UCLA) y Desarrollador Full-Stack + IA.
 
 Sitio: https://devsys-code.github.io/
 
@@ -9,6 +9,8 @@ Sitio: https://devsys-code.github.io/
 - React 19 + TypeScript + Vite + Tailwind CSS v4
 - Tema claro / oscuro / sistema (se guarda en `localStorage`, sin parpadeo al cargar)
 - Internacionalización español (por defecto) e inglés
+- Sección comercial con ofertas de desarrollo y CTA a diagnóstico por WhatsApp o correo
+- SaaS Starter 3x3 con sus tres demos full-stack, documentación API y credenciales de prueba
 - CV elegante integrado; **Descargar CV** abre la impresión con estilos A4 (elige «Guardar como PDF»)
 - Mobile-first, accesible (skip link, `aria-*`, `prefers-reduced-motion`)
 
@@ -26,7 +28,7 @@ npm run lint      # oxlint
 
 ```
 src/
-  components/   Header, Hero, Sections (sobre mí, habilidades, proyectos, IA, experiencia, formación), Cv, Contact
+  components/   Header, Hero, Sections (sobre mí, habilidades, proyectos, servicios, IA, experiencia, formación), Cv, Contact
   data/         profile.ts  ← todos los datos (bilingües) del portafolio y del CV
   i18n/         I18nProvider + dict.ts (textos ES/EN)
   theme/        ThemeProvider (claro/oscuro/sistema)

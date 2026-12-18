@@ -1,6 +1,6 @@
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { About, Education, Experience, Projects, Skills } from './components/Sections'
+import { About, Education, Experience, Projects, Services, Skills } from './components/Sections'
 import { AgentSkills } from './components/AgentSkills'
 import { Cv } from './components/Cv'
 import { Contact, Footer } from './components/Contact'
@@ -13,6 +13,7 @@ const App = () => (
       <About />
       <Skills />
       <Projects />
+      <Services />
       <AgentSkills />
       <Experience />
       <Education />

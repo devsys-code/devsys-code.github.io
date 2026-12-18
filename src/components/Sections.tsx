@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Bot, Check, CheckCircle2, ChevronDown, Code2, Copy, Database, ExternalLink, GitBranch, Globe, GraduationCap, KeyRound, Layers, Lock, Server, Workflow } from 'lucide-react'
+import { ArrowRight, Bot, Check, CheckCircle2, ChevronDown, Code2, Copy, Database, ExternalLink, GitBranch, Globe, GraduationCap, KeyRound, Layers, Lock, Mail, Monitor, Server, Workflow } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
-import { education, experience, projects, skillGroups, type DemoCredentials } from '../data/profile'
+import { education, experience, profile, projects, skillGroups, type DemoCredentials } from '../data/profile'
 import { Badge, Card, Section } from './ui'
-import { GithubIcon } from './BrandIcons'
+import { GithubIcon, WhatsappIcon } from './BrandIcons'
 
 export const About = () => {
   const { t } = useI18n()
@@ -164,10 +164,16 @@ export const Projects = () => {
         {projects.map((p) => (
           <article key={p.id} className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-7 shadow-sm transition hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/60">
             <div className="flex flex-wrap items-center gap-2">
-              {p.visibility === 'private'
-                ? <Badge tone="rose"><Lock className="size-3" aria-hidden="true" />{t.projects.private}</Badge>
-                : <Badge tone="brand"><GitBranch className="size-3" aria-hidden="true" />{t.projects.publicTemplate}</Badge>}
-              <Badge tone="amber">{tr(p.status)}</Badge>
+              {p.badges?.length
+                ? p.badges.map((badge) => <Badge key={badge.es} tone="brand">{tr(badge)}</Badge>)
+                : (
+                  <>
+                    {p.visibility === 'private'
+                      ? <Badge tone="rose"><Lock className="size-3" aria-hidden="true" />{t.projects.private}</Badge>
+                      : <Badge tone="brand"><GitBranch className="size-3" aria-hidden="true" />{t.projects.publicTemplate}</Badge>}
+                    <Badge tone="amber">{tr(p.status)}</Badge>
+                  </>
+                )}
             </div>
             <h3 className="mt-4 text-2xl font-semibold text-zinc-900 dark:text-white">{p.name}</h3>
             <p className="mt-1 text-sm font-medium text-brand-700 dark:text-brand-400">{tr(p.tagline)}</p>
@@ -205,7 +211,68 @@ export const Projects = () => {
               {p.stack.map((s) => <li key={s}><Badge>{s}</Badge></li>)}
             </ul>
             <div className="mt-auto pt-7">
-              {p.implementations?.length ? (
+              {p.demoPairs?.length ? (
+                <div className="border-t border-zinc-100 pt-5 dark:border-zinc-800">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                      {t.projects.implementations}
+                    </p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-2">
+                      {[
+                        { href: p.repoRoot, label: t.projects.monorepo, Icon: GithubIcon },
+                        { href: p.documentationHref, label: t.projects.documentation, Icon: ExternalLink },
+                        { href: p.skillsHref, label: t.projects.aiSkills, Icon: Bot },
+                      ].map((link) => link.href && (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-400"
+                        >
+                          <link.Icon className="size-3.5" aria-hidden="true" />
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="grid gap-2.5">
+                    {p.demoPairs.map((pair) => (
+                      <article key={pair.demoHref} className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/50">
+                        <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{tr(pair.stack)}</h4>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {[
+                            { href: pair.demoHref, label: t.projects.liveDemo, Icon: Globe, primary: true },
+                            { href: pair.apiHref, label: `${t.projects.api} · ${pair.apiLabel}`, Icon: Code2 },
+                            { href: pair.frontendRepoHref, label: t.projects.frontendCode, Icon: Monitor },
+                            { href: pair.backendRepoHref, label: t.projects.backendCode, Icon: Server },
+                          ].map((link) => (
+                            <a
+                              key={link.href}
+                              href={link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={`${link.label}: ${tr(pair.stack)}`}
+                              aria-label={`${link.label}: ${tr(pair.stack)}`}
+                              className={`grid size-9 place-items-center rounded-lg border transition ${
+                                link.primary
+                                  ? 'border-brand-700 bg-brand-700 text-white hover:bg-brand-800'
+                                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-brand-400 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-brand-300'
+                              }`}
+                            >
+                              <link.Icon className="size-4" aria-hidden="true" />
+                            </a>
+                          ))}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                  {p.demoCredentials && <DemoCredentialsBox credentials={p.demoCredentials} />}
+                  {t.projects.renderHint && (
+                    <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">{t.projects.renderHint}</p>
+                  )}
+                </div>
+              ) : p.implementations?.length ? (
                 <div className="border-t border-zinc-100 pt-5 dark:border-zinc-800">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
@@ -317,6 +384,51 @@ export const Experience = () => {
             </Card>
           )
         })}
+      </div>
+    </Section>
+  )
+}
+
+const serviceIcons = [Layers, Workflow, Bot]
+
+export const Services = () => {
+  const { t } = useI18n()
+  const whatsappHref = `${profile.whatsapp}?text=${encodeURIComponent(t.services.whatsappMessage)}`
+  const emailHref = `mailto:${profile.email}?subject=${encodeURIComponent(t.services.emailSubject)}&body=${encodeURIComponent(t.services.emailBody)}`
+
+  return (
+    <Section id="services" kicker={t.services.kicker} title={t.services.title} tinted>
+      <p className="mb-8 max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">{t.services.intro}</p>
+      <div className="grid gap-5 md:grid-cols-3">
+        {t.services.offers.map((offer, index) => {
+          const Icon = serviceIcons[index]
+          return (
+            <Card key={offer.title} className="h-full">
+              <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold text-zinc-900 dark:text-white">{offer.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{offer.text}</p>
+            </Card>
+          )
+        })}
+      </div>
+      <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-brand-200 bg-brand-50/70 p-6 sm:flex-row sm:items-center sm:justify-between dark:border-brand-800/70 dark:bg-brand-900/20">
+        <div>
+          <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">{t.services.ctaTitle}</h3>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{t.services.ctaNote}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800">
+            <WhatsappIcon />
+            {t.services.ctaWhatsapp}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+          <a href={emailHref} className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition hover:border-brand-400 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:text-brand-300">
+            <Mail className="size-4" aria-hidden="true" />
+            {t.services.ctaEmail}
+          </a>
+        </div>
       </div>
     </Section>
   )

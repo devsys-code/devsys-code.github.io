@@ -5,7 +5,7 @@ import { useTheme } from '../theme/ThemeProvider'
 import { LanguageSelect } from './LanguageSelect'
 import { Logo } from './Logo'
 
-const links = ['about', 'skills', 'projects', 'ai', 'experience', 'education', 'cv', 'contact'] as const
+const links = ['about', 'skills', 'projects', 'services', 'ai', 'experience', 'education', 'cv', 'contact'] as const
 type NavKey = (typeof links)[number]
 
 export const Header = () => {
